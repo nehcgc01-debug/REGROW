@@ -30,7 +30,7 @@ For a Windows executable, use **Tools → REGROW → Build Windows**. It bakes t
 | Hold toward a striped wall | Climb with Clinger; holding Space also climbs |
 | Hold Space while falling | Glide with Glide Membrane |
 | E | Open a nearby regrowth node |
-| Mouse | Choose a trait to sacrifice, regrow, or close the panel |
+| Mouse, or 1 / 2 | Use the mouse or the displayed number to regrow or choose a trait to release |
 | Esc | Close regrowth, or pause / resume |
 
 Pause and ending panels provide Restart and Quit. Quit exits Play mode in the editor.
@@ -49,7 +49,7 @@ There are exactly two slots. A third adaptation opens a sacrifice choice; replac
 ## One continuous level
 
 1. **Awakening:** learn movement and two short jumps. Grow Clinger at the first pod, hold toward the striped wall, and climb out. A root memory records your checkpoint.
-2. **Flooded Growth:** grow Gills before the water, then traverse submerged steps. Tap Space to swim upward. On dry land, the Shell pod requires your first sacrifice; Clinger is the intended choice.
+2. **Flooded Growth:** grow Gills before the water, then traverse submerged steps. Tap Space to swim upward. On dry land, the Shell pod requires your first sacrifice. Release Gills to keep Clinger for a short optional vine detour, or release Clinger to stay on the main thorn path.
 3. **The Withered Land:** cross thorns and hop the raised root beds with Shell. At the last pod, give up Gills for Glide Membrane. Run to the cliff, jump, and hold Space while falling across the gap. Continue to the barren meadow and watch it regrow.
 
 Either sacrifice choice at the last two pods permits forward progress: there are no required climbs after Shell, and no water or thorns after the Glide pod. Nodes remain reusable. Every node records a safe position before opening; after transformation it records the new body. Death restores the last recorded position and traits in about 0.3 seconds. Mid-region checkpoints shorten retries.
@@ -78,10 +78,14 @@ ProjectSettings/               Unity version, layers, input, build scene
 
 Generated shapes and synthesized tones are self-contained; no external art or audio downloads are needed. Legacy keyboard input is explicitly selected. Canvas uses Unity's built-in font and uGUI Text, avoiding a TextMeshPro resource import.
 
-## Verification status — please read
+## First-play feedback branch
+
+See [FIRST_PLAY_FEEDBACK.md](FIRST_PLAY_FEEDBACK.md) for the experiment, design references, branch-specific checks and unverified items. The [v0.1.0 Windows download](https://github.com/nehcgc01-debug/REGROW/releases/tag/v0.1.0) is the original release, not this branch.
+
+## Original source baseline verification
 
 The installed editor on the development machine was **6000.6.3f1**, not 6.3 LTS, and refused to run because **no valid Unity Editor license was available**. The project version remains 6000.3.13f1; it was not upgraded with that editor.
 
 Completed: C# compilation of runtime and editor sources against the installed Unity assemblies, plus **19 managed trait-logic checks**. Runtime sources compiled without warnings; editor code uses API overloads supported by 6.3 that the newer editor marks obsolete.
 
-**Not verified:** Unity import, actual Play mode, physics, visual layout, the full playthrough, restart, and the Windows player build. No executable is included. This is an implemented project awaiting engine validation, not a claim that every completion criterion passed. See `TESTING.md` and run **Tools → REGROW → Run Smoke Test** after activating Unity.
+That record is from the original source handoff. The separately published v0.1.0 release contains a Windows player; no executable is tracked in this source tree. See `TESTING.md` for the original play-mode checklist.

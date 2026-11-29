@@ -54,7 +54,7 @@ namespace Regrow {
    Art("Mushroom stem",p+Vector2.up*.12f,new Vector2(.07f,.24f),color,order:2,parent:parent);
    Art("Mushroom cap",p+Vector2.up*.24f,new Vector2(.40f,.29f),color,StorybookArt.Get(StorybookArt.Shape.Mushroom),3,parent);
   }
-  static void Sign(string words,Vector2 pos,float size= .24f,Color? color=null){var go=Obj(words,pos);var t=go.AddComponent<TextMesh>();t.font=font;t.text=words;t.fontSize=48;t.characterSize=size;t.anchor=TextAnchor.MiddleCenter;t.alignment=TextAlignment.Center;t.color=color??mint;go.GetComponent<MeshRenderer>().sharedMaterial=font.material;go.GetComponent<MeshRenderer>().sortingOrder=5;}
+  static void Sign(string words,Vector2 pos,float size= .24f,Color? color=null,int order=5,Transform parent=null){var go=Obj(words,pos);if(parent)go.transform.SetParent(parent,true);var t=go.AddComponent<TextMesh>();t.font=font;t.text=words;t.fontSize=48;t.characterSize=size;t.anchor=TextAnchor.MiddleCenter;t.alignment=TextAlignment.Center;t.color=color??mint;go.GetComponent<MeshRenderer>().sharedMaterial=font.material;go.GetComponent<MeshRenderer>().sortingOrder=order;}
   static void Backdrop(float from,float to,Color color){
    Art("Deep atmosphere",new Vector2((from+to)/2,12),new Vector2(to-from,65),color*2.2f,StorybookArt.Get(StorybookArt.Shape.Gradient),-20);
    for(float x=from;x<to;x+=7){
@@ -94,6 +94,15 @@ namespace Regrow {
    for(int i=0;i<3;i++)atmosphere.Register(Art("Seedlight",new Vector2(x-.55f+i*.55f,y+1.3f+i*.12f),Vector2.one*.10f,new Color(.96f,1,.74f,.7f),CreatureVisualArt.Get(CreatureVisualArt.Part.Mote),7,go.transform));
    Sign("New adaptation • "+n.trait.displayName,new Vector2(x,y+2.3f),.15f,n.trait.color);
   }
+  // Landmark art only: no colliders, checkpoint changes or new random calls.
+  static void TrailCue(string caption,Vector2 pos,TraitType trait){
+   var parent=Obj("Trail cue: "+caption.Replace("\n"," "),pos).transform;
+   var color=Definitions[(int)trait].color;
+   Art("Dark reading surface",pos,new Vector2(4.9f,1.55f),new Color(.035f,.075f,.095f,.96f),order:5,parent:parent);
+   Art("Left accent",pos+Vector2.left*2.38f,new Vector2(.08f,1.35f),color,order:6,parent:parent);
+   Art("Repeated adaptation sigil",pos+Vector2.left*1.79f,Vector2.one*.64f,Color.white,StorybookArt.TraitIcon(trait),6,parent);
+   Sign(caption,pos+Vector2.right*.39f,.155f,Color.white,7,parent);
+  }
   static void Check(float x,float y){var go=Box("Checkpoint",new Vector2(x,y),new Vector2(1.5f,3),11,true);var c=go.AddComponent<Checkpoint>();c.spawn=new Vector2(x,y);Art("Root memory",new Vector2(x,y-.4f),new Vector2(.4f,.4f),mint,Disc,3);}
   static void RegionOne(){
    Backdrop(-15,62,new Color(.04f,.11f,.13f));Ground(-8,7,0);Ground(8.5f,16,0);Ground(17.5f,30,0);Ground(30,62,14);
@@ -104,13 +113,14 @@ namespace Regrow {
    Node(24,.7f,0,"The striped wall remembers your roots.\nHold RIGHT against it to climb.");Check(36,14.7f);
    Node(54,14.7f,1,"The old forest is under water.\nKeep your roots; there is still room to grow.");
    Sign("R E G R O W",new Vector2(4,4),.55f);Sign("A / D   MOVE     •     SPACE   JUMP",new Vector2(5,2.4f),.18f);Sign("BECOME WHAT THE WORLD ASKS OF YOU",new Vector2(21,5),.18f);
-   Sign("HOLD TOWARD THE WALL",new Vector2(26,9),.16f);Sign("01  /  AWAKENING",new Vector2(43,18.6f),.3f);
+   TrailCue("CLINGER\nLIVING WALL",new Vector2(27,3.65f),TraitType.Clinger);Sign("01  /  AWAKENING",new Vector2(43,18.6f),.3f);
   }
   static void RegionTwo(){
    Backdrop(62,286,new Color(.025f,.10f,.16f));Ground(62,232,8);Ground(232,239,10);Ground(239,246,12);Ground(246,286,14);
    var water=Box("Deep water",new Vector2(156,13),new Vector2(188,10),8,true);water.AddComponent<WaterZone>();Art("Flood",new Vector2(156,13),new Vector2(188,10),new Color(.13f,.53f,.60f,.34f),StorybookArt.Get(StorybookArt.Shape.Gradient),4);Art("Surface",new Vector2(156,18),new Vector2(188,.08f),new Color(.45f,.87f,.79f,.65f),order:5);
    for(float x=68;x<230;x+=14){Plant(new Vector2(x,8),Random.Range(2,4),new Color(.14f,.52f,.53f));for(int j=0;j<4;j++)atmosphere.Register(Art("Rising bubbles",new Vector2(x+j*.7f,10+j*1.2f),Vector2.one*.18f,new Color(.67f,.95f,.93f,.48f),StorybookArt.Get(StorybookArt.Shape.Bubble),5),true);}
    for(float x=86;x<223;x+=23){Ground(x,x+3,9.4f);Ground(x+3,x+6,10.8f);}
+   TrailCue("GILLS\nDEEP WATER",new Vector2(59,16.4f),TraitType.Gills);
    Check(164,8.7f);
    Check(263,14.7f);Node(274,14.7f,2,"Shell opens the thorn path. Either old adaptation can be released.\nKeep Clinger if you want to explore the high vine trail.");
    for(float x=72;x<245;x+=13){
@@ -138,8 +148,8 @@ namespace Regrow {
    }
    Check(374,14.7f);
    Check(471,14.7f);Node(480,14.7f,3,"The flood and thorns are behind you. Release either old adaptation.\nRun to the edge, jump, then hold Space as you fall.");
-   Sign("03  /  THE WITHERED LAND",new Vector2(297,20),.3f,gold);Sign("SHELL  /  WALK THROUGH THE THORNS",new Vector2(315,17),.2f,gold);Sign("WHAT PROTECTED YOU ONCE MAY WEIGH YOU DOWN",new Vector2(414,19),.2f,gold);
-   Sign("RUN  →  JUMP  →  HOLD SPACE",new Vector2(488,17.6f),.2f,Definitions[3].color);Sign("LET THE AIR HOLD YOU",new Vector2(505,10),.24f,Definitions[3].color);
+   Sign("03  /  THE WITHERED LAND",new Vector2(297,20),.3f,gold);TrailCue("SHELL\nTHORN FIELD",new Vector2(287,16.5f),TraitType.Shell);Sign("WHAT PROTECTED YOU ONCE MAY WEIGH YOU DOWN",new Vector2(414,19),.2f,gold);
+   TrailCue("GLIDE\nJUMP, THEN HOLD",new Vector2(491,16.85f),TraitType.Glide);Sign("LET THE AIR HOLD YOU",new Vector2(505,10),.24f,Definitions[3].color);
    Ground(519,550,0);Check(522,.7f);var ending=Box("Ending meadow",new Vector2(531,1),new Vector2(3,4),11,true);ending.AddComponent<EndingTrigger>();
    atmosphere.meadowLight=Art("Returning sunlight",new Vector2(534,5),new Vector2(35,20),new Color(1,.83f,.48f,.06f),CreatureVisualArt.Get(CreatureVisualArt.Part.Mote),-8).GetComponent<SpriteRenderer>();
    Sign("LET SOMETHING NEW BEGIN",new Vector2(532,4),.25f);
@@ -155,6 +165,7 @@ namespace Regrow {
    }
   }
   static RectTransform Rect(string name,Transform parent,Vector2 anchor,Vector2 pos,Vector2 size){var go=new GameObject(name,typeof(RectTransform));var r=go.GetComponent<RectTransform>();r.SetParent(parent,false);r.anchorMin=r.anchorMax=anchor;r.pivot=new Vector2(.5f,.5f);r.anchoredPosition=pos;r.sizeDelta=size;return r;}
+  static void AnchorEdge(RectTransform rect,bool top,float inset){rect.anchorMin=rect.anchorMax=new Vector2(.5f,top?1:0);rect.anchoredPosition=new Vector2(0,top?-inset:inset);}
   static Text Label(string name,Transform parent,string words,Vector2 pos,Vector2 size,int fontSize,Color color,TextAnchor alignment=TextAnchor.MiddleCenter){var r=Rect(name,parent,new Vector2(.5f,.5f),pos,size);var t=r.gameObject.AddComponent<Text>();t.font=font;t.text=words;t.fontSize=fontSize;t.color=color;t.alignment=alignment;t.raycastTarget=false;return t;}
   static Image Panel(string name,Transform parent,Vector2 pos,Vector2 size,Color color){var r=Rect(name,parent,new Vector2(.5f,.5f),pos,size);var i=r.gameObject.AddComponent<Image>();i.sprite=StorybookArt.Get(StorybookArt.Shape.Panel);i.type=Image.Type.Sliced;i.color=color;return i;}
   static Image Icon(string name,Transform parent,Vector2 pos,float size){var image=Panel(name,parent,pos,Vector2.one*size,Color.white);image.type=Image.Type.Simple;image.preserveAspect=true;image.raycastTarget=false;return image;}
@@ -163,18 +174,19 @@ namespace Regrow {
   }
   static Button Button(string name,Transform parent,string words,Vector2 pos,Vector2 size){var image=Panel(name,parent,pos,size,new Color(.13f,.25f,.25f));var button=image.gameObject.AddComponent<Button>();button.targetGraphic=image;var colors=button.colors;colors.highlightedColor=mint;colors.pressedColor=teal;button.colors=colors;Label("Label",image.transform,words,Vector2.zero,size,17,mint);return button;}
   static void CreateUI(GameManager gm){
-   var canvasGO=new GameObject("Canvas",typeof(RectTransform),typeof(Canvas),typeof(CanvasScaler),typeof(GraphicRaycaster));canvasGO.SetActive(false);var canvas=canvasGO.GetComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceOverlay;var scaler=canvasGO.GetComponent<CanvasScaler>();scaler.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;scaler.referenceResolution=new Vector2(1280,720);scaler.matchWidthOrHeight=.5f;
-   var events=new GameObject("EventSystem",typeof(EventSystem),typeof(StandaloneInputModule));
+   var canvasGO=new GameObject("Canvas",typeof(RectTransform),typeof(Canvas),typeof(CanvasScaler),typeof(GraphicRaycaster));canvasGO.SetActive(false);var canvas=canvasGO.GetComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceOverlay;var scaler=canvasGO.GetComponent<CanvasScaler>();scaler.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;scaler.referenceResolution=new Vector2(1280,720);scaler.screenMatchMode=CanvasScaler.ScreenMatchMode.Expand;
+   new GameObject("EventSystem",typeof(EventSystem),typeof(StandaloneInputModule));
    var hud=canvasGO.AddComponent<TraitHUD>();gm.hud=hud;
    var top=Panel("Header",canvasGO.transform,new Vector2(0,305),new Vector2(1232,86),new Color(.045f,.11f,.12f,.88f));
+   AnchorEdge(top.rectTransform,true,55);
    Label("Brand",top.transform,"R E G R O W",new Vector2(-504,0),new Vector2(225,60),24,mint);
    hud.region=Label("Region",top.transform,"",new Vector2(-125,0),new Vector2(450,60),17,new Color(.71f,.83f,.78f));hud.slots=Label("Trait slots",top.transform,"",new Vector2(451,0),new Vector2(270,65),14,mint);
    hud.icons=new[]{Icon("First adaptation",top.transform,new Vector2(263,0),38),Icon("Second adaptation",top.transform,new Vector2(307,0),38)};
-   var footer=Panel("Controls placard",canvasGO.transform,new Vector2(0,-328),new Vector2(1040,38),new Color(.045f,.10f,.12f,.72f));footer.raycastTarget=false;
+   var footer=Panel("Controls placard",canvasGO.transform,new Vector2(0,-328),new Vector2(1040,38),new Color(.045f,.10f,.12f,.72f));footer.raycastTarget=false;AnchorEdge(footer.rectTransform,false,32);
    hud.controls=Label("Controls",footer.transform,"A / D  Move     Space  Jump / swim / glide     E  Regrow     Esc  Pause",Vector2.zero,new Vector2(1000,34),15,new Color(.75f,.86f,.79f));
-   hud.notice=Label("Notice",canvasGO.transform,"",new Vector2(0,-280),new Vector2(1140,45),18,mint);
+   var notice=Panel("Feedback",canvasGO.transform,Vector2.zero,new Vector2(1100,45),new Color(.035f,.075f,.095f,.94f));notice.raycastTarget=false;AnchorEdge(notice.rectTransform,false,80);notice.gameObject.SetActive(false);hud.notice=Label("Notice",notice.transform,"",Vector2.zero,new Vector2(1056,41),18,mint);
    var ui=canvasGO.AddComponent<RegrowthUI>();gm.ui=ui;
-   ui.promptBackdrop=Panel("Regrowth invitation",canvasGO.transform,new Vector2(0,-215),new Vector2(580,74),new Color(.045f,.11f,.12f,.87f));ui.promptBackdrop.raycastTarget=false;ui.promptBackdrop.enabled=false;
+   ui.promptBackdrop=Panel("Regrowth invitation",canvasGO.transform,new Vector2(0,-215),new Vector2(580,74),new Color(.045f,.11f,.12f,.87f));AnchorEdge(ui.promptBackdrop.rectTransform,false,146);ui.promptBackdrop.raycastTarget=false;ui.promptBackdrop.enabled=false;
    ui.promptText=Label("Interaction",ui.promptBackdrop.transform,"",Vector2.zero,new Vector2(548,68),20,mint);
    var modal=Panel("Regrowth panel",canvasGO.transform,Vector2.zero,new Vector2(840,540),new Color(.045f,.11f,.12f,.98f));ui.panel=modal.gameObject;
    Ornament(modal.transform,new Vector2(-345,211));Ornament(modal.transform,new Vector2(345,211));
@@ -183,7 +195,7 @@ namespace Regrow {
    ui.title=Label("Trait name",modal.transform,"",new Vector2(25,151),new Vector2(530,60),36,mint);
    ui.description=Label("Description",modal.transform,"",new Vector2(0,48),new Vector2(736,136),19,mint);
    ui.choiceText=Label("Choice",modal.transform,"",new Vector2(0,-69),new Vector2(750,60),17,gold);
-   ui.grow=Button("Regrow",modal.transform,"Let it grow",new Vector2(0,-151),new Vector2(430,52));ui.first=Button("Sacrifice first",modal.transform,"",new Vector2(-192,-151),new Vector2(368,52));ui.second=Button("Sacrifice second",modal.transform,"",new Vector2(192,-151),new Vector2(368,52));ui.close=Button("Close",modal.transform,"Not yet  /  Esc",new Vector2(0,-227),new Vector2(230,38));
+   ui.grow=Button("Regrow",modal.transform,"1  Let it grow",new Vector2(0,-151),new Vector2(430,52));ui.first=Button("Sacrifice first",modal.transform,"",new Vector2(-192,-151),new Vector2(368,52));ui.second=Button("Sacrifice second",modal.transform,"",new Vector2(192,-151),new Vector2(368,52));ui.close=Button("Close",modal.transform,"Not yet  /  Esc",new Vector2(0,-227),new Vector2(230,38));
    ui.firstIcon=Icon("Release icon",ui.first.transform,new Vector2(-151,0),30);ui.secondIcon=Icon("Release icon",ui.second.transform,new Vector2(-151,0),30);
    foreach(var choice in new[]{ui.first,ui.second}){var label=choice.GetComponentInChildren<Text>();label.rectTransform.anchoredPosition=new Vector2(18,0);label.rectTransform.sizeDelta=new Vector2(296,48);label.fontSize=16;}
    var end=canvasGO.AddComponent<EndScreen>();gm.end=end;var endPanel=Panel("End and pause",canvasGO.transform,Vector2.zero,new Vector2(950,460),new Color(.025f,.06f,.075f,.99f));end.panel=endPanel.gameObject;end.heading=Label("Title",endPanel.transform,"REGROWTH",new Vector2(0,121),new Vector2(850,80),58,mint);end.subtitle=Label("Meaning",endPanel.transform,"",new Vector2(0,32),new Vector2(850,70),21,mint);end.restart=Button("Restart",endPanel.transform,"RESTART",new Vector2(-147,-71),new Vector2(260,50));end.quit=Button("Quit",endPanel.transform,"QUIT",new Vector2(147,-71),new Vector2(260,50));end.resume=Button("Resume",endPanel.transform,"RESUME",new Vector2(0,-147),new Vector2(260,45));
