@@ -18,7 +18,7 @@ namespace Regrow {
   }
   public static void MakeArt(){if(Disc)return;Disc=Shape("Soft circle",0);Leaf=Shape("Leaf",1);Square=Shape("Solid",2);}
   static Sprite Shape(string name,int shape){var t=new Texture2D(64,64,TextureFormat.RGBA32,false);t.name=name;t.filterMode=FilterMode.Bilinear;for(int y=0;y<64;y++)for(int x=0;x<64;x++){float u=(x-31.5f)/31.5f,v=(y-31.5f)/31.5f;float d=shape==0?Mathf.Sqrt(u*u+v*v):shape==1?Mathf.Abs(u)+v*v:0;float a=shape==2?1:Mathf.Clamp01((1-d)*20);t.SetPixel(x,y,new Color(1,1,1,a));}t.Apply();return Sprite.Create(t,new Rect(0,0,64,64),new Vector2(.5f,.5f),64);}
-  public static void MakeTraits(){if(Definitions!=null&&Definitions.Length==4&&Definitions[0])return;Definitions=new TraitDefinition[4];string[] names={"Clinger","Gills","Shell","Glide Membrane"};string[] descriptions={"Adhesive roots let you climb living walls.\nHold toward a striped wall to climb; SPACE also climbs.","Breathe beneath the flood.\nMove through water; tap SPACE to swim upward.","Protective plates turn thorns into a path.\nWalk safely through the amber thorn fields.","Let the air hold you.\nHold SPACE while falling to unfold your membranes."};Color[] colors={mint,teal,gold,new Color(.83f,.73f,1)};for(int i=0;i<4;i++){var t=ScriptableObject.CreateInstance<TraitDefinition>();t.name=names[i];t.id=((TraitType)i).ToString().ToLowerInvariant();t.type=(TraitType)i;t.displayName=names[i];t.description=descriptions[i];t.color=colors[i];t.icon=i==2?Disc:Leaf;Definitions[i]=t;}}
+  public static void MakeTraits(){if(Definitions!=null&&Definitions.Length==4&&Definitions[0])return;Definitions=new TraitDefinition[4];string[] names={"Clinger","Gills","Shell","Glide Membrane"};string[] descriptions={"Living bark awakens your vine form.\nHold toward the wall or hold Space to climb.","Tidewater awakens your fin form.\nSwim faster and tap Space to rise.","Amber thorns awaken your shell form.\nStride safely and quickly through the brambles.","Wind silk awakens your wing form.\nJump into the current and hold Space to glide."};Color[] colors={mint,teal,gold,new Color(.83f,.73f,1)};for(int i=0;i<4;i++){var t=ScriptableObject.CreateInstance<TraitDefinition>();t.name=names[i];t.id=((TraitType)i).ToString().ToLowerInvariant();t.type=(TraitType)i;t.displayName=names[i];t.description=descriptions[i];t.color=colors[i];t.icon=i==2?Disc:Leaf;Definitions[i]=t;}}
   static GameObject Obj(string name,Vector2 pos){var go=new GameObject(name);go.transform.SetParent(root);go.transform.position=pos;return go;}
   public static GameObject Art(string name,Vector2 pos,Vector2 scale,Color color,Sprite sprite=null,int order=0,Transform parent=null){var go=Obj(name,pos);if(parent)go.transform.SetParent(parent,true);go.transform.localScale=new Vector3(scale.x,scale.y,1);var s=go.AddComponent<SpriteRenderer>();s.sprite=sprite?sprite:Square;s.color=color;s.sortingOrder=order;return go;}
   static GameObject Box(string name,Vector2 pos,Vector2 size,int layer,bool trigger=false){var go=Obj(name,pos);go.layer=layer;var c=go.AddComponent<BoxCollider2D>();c.size=size;c.isTrigger=trigger;return go;}
@@ -54,7 +54,39 @@ namespace Regrow {
    Art("Mushroom stem",p+Vector2.up*.12f,new Vector2(.07f,.24f),color,order:2,parent:parent);
    Art("Mushroom cap",p+Vector2.up*.24f,new Vector2(.40f,.29f),color,StorybookArt.Get(StorybookArt.Shape.Mushroom),3,parent);
   }
-  static void Sign(string words,Vector2 pos,float size= .24f,Color? color=null){var go=Obj(words,pos);var t=go.AddComponent<TextMesh>();t.font=font;t.text=words;t.fontSize=48;t.characterSize=size;t.anchor=TextAnchor.MiddleCenter;t.alignment=TextAlignment.Center;t.color=color??mint;go.GetComponent<MeshRenderer>().sharedMaterial=font.material;go.GetComponent<MeshRenderer>().sortingOrder=5;}
+  static void Sign(string words, Vector2 pos, float size = .24f, Color? color = null){
+   var go=Obj(words,pos);
+   var label=go.AddComponent<TextMesh>();
+   label.font=font; label.text=words; label.fontSize=48; label.characterSize=size*.5f;
+   label.anchor=TextAnchor.MiddleCenter; label.alignment=TextAlignment.Center; label.color=color??mint;
+   var renderer=go.GetComponent<MeshRenderer>();
+   renderer.sharedMaterial=font.material; renderer.sortingOrder=5;
+   float width=renderer.bounds.size.x;
+   if(width>6.8f)go.transform.localScale=Vector3.one*(6.8f/width);
+  }
+  static void JumpSeeds(float x, float ground){
+   for(int i=0;i<5;i++){
+    float t=i*.25f;
+    Vector2 p=new Vector2(x-1+t*2,ground+.7f+Mathf.Sin(t*Mathf.PI)*.65f);
+    Art("Jump trail pollen",p,Vector2.one*.12f,new Color(1,.89f,.58f,.85f),Disc,3);
+   }
+  }
+  static void WindSilk(){
+   var current=Box("Wind silk",new Vector2(505,11),new Vector2(30,30),WindCurrent.Layer,true);
+   current.AddComponent<WindCurrent>();
+   var silk=new Color(.82f,.72f,.99f,.70f);
+   for(int i=0;i<8;i++){
+    float x=490.5f+i*3.9f;
+    float y=Mathf.Lerp(15.0f,1.8f,i/7f)+Mathf.Sin(i*.8f)*.35f;
+    for(int j=0;j<6;j++){
+     float t=j/5f;
+     var p=new Vector2(x+t*1.65f,y+Mathf.Sin(t*Mathf.PI)*.24f);
+     var ribbon=Art("Wind silk ribbon",p,new Vector2(.55f,.065f),silk,Leaf,2);
+     ribbon.transform.rotation=Quaternion.Euler(0,0,Mathf.Cos(t*Mathf.PI)*22);
+    }
+    Art("Wind seed",new Vector2(x+.22f,y+.33f),new Vector2(.20f,.12f),silk,Disc,2);
+   }
+  }
   static void Backdrop(float from,float to,Color color){
    Art("Deep atmosphere",new Vector2((from+to)/2,12),new Vector2(to-from,65),color*2.2f,StorybookArt.Get(StorybookArt.Shape.Gradient),-20);
    for(float x=from;x<to;x+=7){
@@ -92,7 +124,7 @@ namespace Regrow {
    Art("Adaptation sigil",new Vector2(x,y+.6f),Vector2.one*.36f,Color.white,StorybookArt.TraitIcon(n.trait.type),6,n.flower);
    Art("Soft regrowth glow",new Vector2(x,y+.6f),Vector2.one*3.6f,new Color(n.trait.color.r,n.trait.color.g,n.trait.color.b,.30f),CreatureVisualArt.Get(CreatureVisualArt.Part.Mote),2,go.transform);
    for(int i=0;i<3;i++)atmosphere.Register(Art("Seedlight",new Vector2(x-.55f+i*.55f,y+1.3f+i*.12f),Vector2.one*.10f,new Color(.96f,1,.74f,.7f),CreatureVisualArt.Get(CreatureVisualArt.Part.Mote),7,go.transform));
-   Sign("New adaptation • "+n.trait.displayName,new Vector2(x,y+2.3f),.15f,n.trait.color);
+   Sign(n.trait.displayName,new Vector2(x,y+2.3f),.20f,n.trait.color);
   }
   static void Check(float x,float y){var go=Box("Checkpoint",new Vector2(x,y),new Vector2(1.5f,3),11,true);var c=go.AddComponent<Checkpoint>();c.spawn=new Vector2(x,y);Art("Root memory",new Vector2(x,y-.4f),new Vector2(.4f,.4f),mint,Disc,3);}
   static void RegionOne(){
@@ -101,10 +133,15 @@ namespace Regrow {
    var wall=Box("Climbable living wall",new Vector2(29.35f,7),new Vector2(.6f,14),7,true);wall.AddComponent<ClimbableSurface>();
    Box("Wall collision",new Vector2(30.2f,7),new Vector2(.4f,14),6);
    for(float y=.3f;y<14;y+=.55f)Art("Adhesive ridges",new Vector2(29.85f,y),new Vector2(.3f,.14f),mint,Leaf,2);
-   Node(24,.7f,0,"The striped wall remembers your roots.\nHold RIGHT against it to climb.");Check(36,14.7f);
-   Node(54,14.7f,1,"The old forest is under water.\nKeep your roots; there is still room to grow.");
-   Sign("R E G R O W",new Vector2(4,4),.55f);Sign("A / D   MOVE     •     SPACE   JUMP",new Vector2(5,2.4f),.18f);Sign("BECOME WHAT THE WORLD ASKS OF YOU",new Vector2(21,5),.18f);
-   Sign("HOLD TOWARD THE WALL",new Vector2(26,9),.16f);Sign("01  /  AWAKENING",new Vector2(43,18.6f),.3f);
+   Node(24,.7f,0,"Take Clinger, then touch the bright green bark on your right.");Check(36,14.7f);
+   Node(54,14.7f,1,"The blue water ahead is deep. Your second adaptation fits beside Clinger.");
+   Sign("REGROW",new Vector2(3.5f,3.6f),.32f);
+   JumpSeeds(7.7f,0);JumpSeeds(16.7f,0);
+   for(float y=.6f;y<14;y+=2.4f){
+    var grain=Art("Bark grain",new Vector2(30.3f,y),new Vector2(.50f,2.6f),new Color(.48f,.75f,.50f),CreatureVisualArt.Get(CreatureVisualArt.Part.Root),1);
+    grain.transform.rotation=Quaternion.Euler(0,0,5);
+   }
+   Sign("Living bark\nHold right to climb",new Vector2(26.8f,6.5f),.22f);
   }
   static void RegionTwo(){
    Backdrop(62,286,new Color(.025f,.10f,.16f));Ground(62,232,8);Ground(232,239,10);Ground(239,246,12);Ground(246,286,14);
@@ -117,7 +154,9 @@ namespace Regrow {
     Art("Floating leaf",new Vector2(x,18.03f),new Vector2(1.05f,.20f),new Color(.36f,.70f,.58f),Leaf,6);
     Art("Underwater light",new Vector2(x,9.2f),Vector2.one*3,new Color(.28f,.90f,.84f,.17f),CreatureVisualArt.Get(CreatureVisualArt.Part.Mote),3);
    }
-   Sign("02  /  FLOODED GROWTH",new Vector2(73,20),.3f,teal);Sign("Gills • breathe with the flood",new Vector2(84,15),.21f);Sign("Tap Space to swim upward",new Vector2(130,15),.2f);Sign("Some things grow only after others are lost",new Vector2(202,15),.19f);Sign("A new way through the thorns",new Vector2(274,19.2f),.18f,gold);
+   Sign("Tidewater",new Vector2(64,19.2f),.26f,teal);
+   Sign("Tap Space to swim",new Vector2(83,12.1f),.21f);
+   Sign("Swim up the steps",new Vector2(230,12),.21f);
   }
   static void RegionThree(GameManager gm){
    Backdrop(286,495,new Color(.14f,.10f,.12f));Backdrop(495,555,new Color(.10f,.19f,.16f));Ground(286,495,14);
@@ -131,18 +170,19 @@ namespace Regrow {
    Art("Canopy vine",new Vector2(332.8f,17),new Vector2(.65f,6.8f),mint,CreatureVisualArt.Get(CreatureVisualArt.Part.Root),3);
    for(float y=14.2f;y<20.3f;y+=.65f)Art("Clinging leaves",new Vector2(332.8f,y),new Vector2(.55f,.23f),mint,Leaf,4).transform.rotation=Quaternion.Euler(0,0,(int)(y*10)%2==0?25:-25);
    CanopyPlatform(334,339,20);CanopyPlatform(340.5f,346,21);CanopyPlatform(348,354,20.5f);
-   Sign("Shell: through the thorns\nClinger: hold Space on the vine",new Vector2(329,18.8f),.14f,mint);
+   Sign("Climb the vine\nor follow the thorns",new Vector2(329,18.8f),.18f,mint);
    for(float x=298;x<460;x+=10){
     Art("Twisted bramble",new Vector2(x,15.7f),new Vector2(1.8f,3.1f),new Color(.60f,.40f,.32f,.72f),CreatureVisualArt.Get(CreatureVisualArt.Part.Root),2);
     Art("Withered flower",new Vector2(x+1,14.7f),Vector2.one*.35f,new Color(.65f,.47f,.53f),StorybookArt.Get(StorybookArt.Shape.Flower),3);
    }
    Check(374,14.7f);
    Check(471,14.7f);Node(480,14.7f,3,"The flood and thorns are behind you. Release either old adaptation.\nRun to the edge, jump, then hold Space as you fall.");
-   Sign("03  /  THE WITHERED LAND",new Vector2(297,20),.3f,gold);Sign("SHELL  /  WALK THROUGH THE THORNS",new Vector2(315,17),.2f,gold);Sign("WHAT PROTECTED YOU ONCE MAY WEIGH YOU DOWN",new Vector2(414,19),.2f,gold);
-   Sign("RUN  →  JUMP  →  HOLD SPACE",new Vector2(488,17.6f),.2f,Definitions[3].color);Sign("LET THE AIR HOLD YOU",new Vector2(505,10),.24f,Definitions[3].color);
+   Sign("Amber thorns",new Vector2(291,17),.24f,gold);
+   WindSilk();
+   Sign("Wind silk\nJump at the lip, hold Space",new Vector2(492,17.5f),.20f,Definitions[3].color);
    Ground(519,550,0);Check(522,.7f);var ending=Box("Ending meadow",new Vector2(531,1),new Vector2(3,4),11,true);ending.AddComponent<EndingTrigger>();
    atmosphere.meadowLight=Art("Returning sunlight",new Vector2(534,5),new Vector2(35,20),new Color(1,.83f,.48f,.06f),CreatureVisualArt.Get(CreatureVisualArt.Part.Mote),-8).GetComponent<SpriteRenderer>();
-   Sign("LET SOMETHING NEW BEGIN",new Vector2(532,4),.25f);
+   Sign("The meadow wakes",new Vector2(532,4),.24f);
    var plants=new List<Transform>();for(int i=0;i<16;i++){var p=Plant(new Vector2(525+i*1.2f,0),Random.Range(.8f,2.3f),i%2==0?mint:teal,true);p.gameObject.SetActive(false);plants.Add(p);}gm.endingPlants=plants.ToArray();
    Box("World left boundary",new Vector2(-8,10),new Vector2(1,50),6);Box("World right boundary",new Vector2(551,10),new Vector2(1,50),6);
   }
@@ -167,8 +207,14 @@ namespace Regrow {
    var events=new GameObject("EventSystem",typeof(EventSystem),typeof(StandaloneInputModule));
    var hud=canvasGO.AddComponent<TraitHUD>();gm.hud=hud;
    var top=Panel("Header",canvasGO.transform,new Vector2(0,305),new Vector2(1232,86),new Color(.045f,.11f,.12f,.88f));
-   Label("Brand",top.transform,"R E G R O W",new Vector2(-504,0),new Vector2(225,60),24,mint);
-   hud.region=Label("Region",top.transform,"",new Vector2(-125,0),new Vector2(450,60),17,new Color(.71f,.83f,.78f));hud.slots=Label("Trait slots",top.transform,"",new Vector2(451,0),new Vector2(270,65),14,mint);
+   var frame=Panel("Warden portrait frame",top.transform,new Vector2(-555,0),new Vector2(96,82),new Color(.15f,.24f,.23f,.96f));
+   frame.raycastTarget=false;
+   hud.portrait=Rect("Warden portrait",frame.transform,Vector2.one*.5f,Vector2.zero,new Vector2(84,80)).gameObject.AddComponent<RawImage>();
+   hud.portrait.raycastTarget=false;
+   Label("Brand",top.transform,"REGROW",new Vector2(-420,0),new Vector2(144,55),26,mint);
+   hud.region=Label("Region",top.transform,"",new Vector2(-105,13),new Vector2(435,32),20,new Color(.81f,.88f,.80f));
+   hud.form=Label("Material form",top.transform,"",new Vector2(-105,-16),new Vector2(450,25),17,mint);
+   hud.slots=Label("Trait slots",top.transform,"",new Vector2(458,0),new Vector2(280,65),17,mint);
    hud.icons=new[]{Icon("First adaptation",top.transform,new Vector2(263,0),38),Icon("Second adaptation",top.transform,new Vector2(307,0),38)};
    var footer=Panel("Controls placard",canvasGO.transform,new Vector2(0,-328),new Vector2(1040,38),new Color(.045f,.10f,.12f,.72f));footer.raycastTarget=false;
    hud.controls=Label("Controls",footer.transform,"A / D  Move     Space  Jump / swim / glide     E  Regrow     Esc  Pause",Vector2.zero,new Vector2(1000,34),15,new Color(.75f,.86f,.79f));

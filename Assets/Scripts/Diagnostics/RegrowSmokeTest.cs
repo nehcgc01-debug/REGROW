@@ -54,6 +54,7 @@ namespace Regrow {
   IEnumerator Start(){
    yield return null;gm=GameManager.I;p=gm.player;traits=p.Traits;p.TestInput=true;var defs=LevelFactory.Definitions;
    if(defs==null){defs=new TraitDefinition[4];foreach(var n in FindObjectsByType<RegrowthNode>(FindObjectsSortMode.None))defs[(int)n.trait.type]=n.trait;}
+   CheckMaterialForms(defs);
    yield return CheckPresentation(defs);
    traits.Restore(new TraitDefinition[0]);p.Teleport(new Vector2(2,.6f));yield return new WaitForSeconds(.3f);Check(p.Grounded,"Ground detection");float x=p.transform.position.x;p.TestMove=1;yield return new WaitForSeconds(.3f);Check(p.transform.position.x>x+.4f,"Right movement");p.TestMove=-1;yield return new WaitForSeconds(.4f);Check(p.Body.linearVelocity.x<0,"Left movement");p.TestMove=0;p.TestJump=true;yield return new WaitForSeconds(.15f);Check(p.Body.linearVelocity.y>0,"Jump impulse");p.TestJump=true;yield return new WaitForSeconds(.15f);Check(p.Body.linearVelocity.y<10,"No infinite air jump");
    p.Teleport(new Vector2(29.55f,4));p.TestMove=1;yield return new WaitForSeconds(.1f);Check(!p.IsClimbing,"No climb without roots");traits.AddTrait(defs[0]);yield return new WaitForSeconds(.1f);Check(p.IsClimbing&&p.Body.linearVelocity.y>0,"Clinger climbs");traits.RemoveTrait(defs[0]);yield return new WaitForSeconds(.1f);Check(!p.IsClimbing,"Removed Clinger stops");p.TestMove=0;
@@ -68,6 +69,21 @@ namespace Regrow {
    traits.RemoveTrait(defs[2]);gm.Respawn("Visual restoration check");yield return new WaitForSeconds(.5f);
    Check(traits.HasTrait(TraitType.Shell)&&!traits.HasTrait(TraitType.Clinger),"Respawn restores saved sacrificed body");CheckVisualState("Checkpoint restoration after sacrifice");
    p.Teleport(new Vector2(493,14.7f));traits.Restore(new[]{defs[2],defs[3]});p.TestMove=1;p.TestJump=true;p.TestHold=true;float deadline=Time.time+10;while(p.transform.position.x<521&&Time.time<deadline)yield return null;Check(p.transform.position.x>=521,"Final gap crossed with Glide");p.TestMove=0;p.TestHold=false;p.Teleport(new Vector2(531,1));yield return new WaitForSeconds(6);Check(gm.Ended&&gm.end.panel.activeSelf,"Ending completes");Check(gm.endingPlants[0].gameObject.activeSelf,"Meadow regrows");Debug.Log("REGROW SMOKE TEST: "+passed+" checks passed. Restart to play normally.");p.TestInput=false;Destroy(this);
+  }
+  void CheckMaterialForms(TraitDefinition[] definitions){
+   var points=new[]{new Vector2(29.4f,4),new Vector2(100,12),new Vector2(315,15),new Vector2(503,14)};
+   for(int i=0;i<points.Length;i++){
+    traits.Restore(new[]{definitions[i]});
+    p.Teleport(points[i]);
+    Check(p.ActiveForm==(TraitType)i,"Material contact activates equipped "+(TraitType)i);
+    traits.RemoveTrait(definitions[i]);
+    Check(!p.ActiveForm.HasValue,"Releasing an adaptation clears its material form");
+    traits.AddTrait(definitions[i]);
+    Check(p.ActiveForm==(TraitType)i,"Regrowing while touching a material activates its form");
+    p.Teleport(new Vector2(24,.7f));
+    Check(!p.ActiveForm.HasValue,"Safe ground restores seed form without consuming a slot");
+   }
+   traits.Restore(new TraitDefinition[0]);
   }
  }
 }

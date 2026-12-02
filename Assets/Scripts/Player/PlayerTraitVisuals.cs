@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -18,7 +17,14 @@ namespace Regrow
         Rigidbody2D physicsBody;
         SpriteRenderer[] retiredRenderers;
         readonly Transform[] ownedRoots = new Transform[4];
-        Transform face, eyes, sprout, shadow, moteRoot;
+        Transform shadow, moteRoot;
+        SpriteRenderer courier;
+        readonly Sprite[] costumes = new Sprite[5];
+        Material walkMaterial;
+        MaterialPropertyBlock pose;
+        static readonly int StepPose = Shader.PropertyToID("_StepPose");
+        int shownCostume = -1;
+        float stride, strideWeight;
         SpriteRenderer glow;
         readonly Transform[] tendrils = new Transform[6];
         readonly Transform[] frills = new Transform[2];
@@ -32,8 +38,8 @@ namespace Regrow
         Vector2 lastVelocity;
         bool ready, lastGrounded, transforming, applied;
         int oldIndex = -1, newIndex = -1, lastDeaths, facing = 1;
-        float squash, squashVelocity, blinkDelay = 2.7f, blinkAge = -1;
-        float transformAge, glideOpen, look;
+        float squash, squashVelocity;
+        float transformAge, glideOpen;
 
         sealed class Mote
         {
@@ -73,6 +79,7 @@ namespace Regrow
         {
             if (traits) traits.Changed -= Refresh;
             if (moteRoot) Destroy(moteRoot.gameObject);
+            if (walkMaterial) Destroy(walkMaterial);
         }
 
         void BuildPresentation()
@@ -100,44 +107,26 @@ namespace Regrow
             var skin = Child(body, "Creature presentation");
             Draw(skin, "Spirit aura", CreatureVisualArt.Part.Mote,
                 new Vector2(0,.02f),new Vector2(1.14f,1.12f),new Color(.64f,.91f,.80f,.11f),5);
-            Draw(skin, "Soft asymmetric body", CreatureVisualArt.Part.Body,
-                Vector2.zero, Vector2.one, Color.white, 10);
-            glow = Draw(skin, "Living glow", CreatureVisualArt.Part.Mote,
-                new Vector2(.01f,-.13f), new Vector2(.29f,.31f),
-                new Color(.85f,1,.65f,.40f), 11);
-            shadow = Draw(skin, "Foot shade", CreatureVisualArt.Part.Oval,
-                new Vector2(0,-.45f), new Vector2(.60f,.08f),
-                new Color(.03f,.14f,.17f,.22f), 6).transform;
-            sprout = Child(skin, "Crown sprout");
-            sprout.localPosition = new Vector3(-.08f,.43f,0);
-            Draw(sprout, "Tender leaf", CreatureVisualArt.Part.Leaf,
-                new Vector2(-.065f,.07f), new Vector2(.18f,.27f),
-                Color.white, 12, 32);
-            Draw(sprout, "New bud", CreatureVisualArt.Part.Leaf,
-                new Vector2(.07f,.09f), new Vector2(.15f,.23f),
-                Color.white, 12, -28);
-            Draw(sprout,"Seedlight",CreatureVisualArt.Part.Mote,
-                new Vector2(.03f,.13f),new Vector2(.11f,.11f),new Color(.96f,.94f,.64f,.55f),13);
-            face = Child(skin, "Face");
-            eyes = Child(face, "Eyes");
-            for (int side=-1;side<=1;side+=2)
+            // Every portrait has the same boot line and proportions, allowing contact changes mid-jump.
+            string[] costumeNames = { "Seed", "Bark", "Tide", "Amber", "Wind" };
+            for (int i = 0; i < costumes.Length; i++)
+                costumes[i] = Resources.Load<Sprite>("Warden/" + costumeNames[i]);
+            courier = Child(skin, "Seed courier").gameObject.AddComponent<SpriteRenderer>();
+            courier.sortingOrder = 12;
+            var walkShader = Resources.Load<Shader>("Warden/CourierWalk");
+            if (walkShader)
             {
-                float x=side*.145f;
-                Draw(eyes, "Soft eye", CreatureVisualArt.Part.Oval,
-                    new Vector2(x,.155f), new Vector2(.100f,.155f),
-                    new Color(.06f,.19f,.23f), 21, -side*5);
-                Draw(eyes, "Iris light", CreatureVisualArt.Part.Oval,
-                    new Vector2(x+.011f,.123f), new Vector2(.054f,.046f),
-                    new Color(.35f,.66f,.60f), 22);
-                Draw(eyes, "Reflection", CreatureVisualArt.Part.Oval,
-                    new Vector2(x-.018f,.190f), new Vector2(.025f,.031f),
-                    new Color(.96f,1,.95f), 23);
-                Draw(face, "Cheek glow", CreatureVisualArt.Part.Mote,
-                    new Vector2(side*.21f,.026f), new Vector2(.15f,.08f),
-                    new Color(.92f,.68f,.65f,.25f), 12);
+                walkMaterial = new Material(walkShader);
+                courier.sharedMaterial = walkMaterial;
+                pose = new MaterialPropertyBlock();
             }
-            Draw(face, "Quiet smile", CreatureVisualArt.Part.Smile,
-                new Vector2(0,.022f), new Vector2(.18f,.13f), Color.white, 20);
+            ShowCostume(null);
+            glow = Draw(skin, "Seed lantern", CreatureVisualArt.Part.Mote,
+                new Vector2(.02f,.19f), new Vector2(.35f,.35f),
+                new Color(1,.94f,.68f,.3f), 13);
+            shadow = Draw(skin, "Foot shade", CreatureVisualArt.Part.Oval,
+                new Vector2(0,-.482f), new Vector2(.62f,.07f),
+                new Color(.03f,.14f,.17f,.28f), 6).transform;
 
             for (int s=0;s<2;s++)
             {
@@ -145,21 +134,21 @@ namespace Regrow
                 var roots=Child(features[0].transform,"Grown roots");
                 for(int k=0;k<3;k++)
                     tendrils[s*3+k]=Draw(roots,"Root "+k,CreatureVisualArt.Part.Root,
-                        new Vector2(side*(.27f+k*.025f),-.20f+k*.035f),
+                        new Vector2(side*(.30f+k*.025f),-.11f+k*.035f),
                         new Vector2(side*(.46f+k*.09f),.55f-k*.065f),
                         Color.white,9,side*(k*25-20)).transform;
                 var gills=Child(features[1].transform,"Grown frills");
                 frills[s]=Draw(gills,"Breathing frill",CreatureVisualArt.Part.Frill,
-                    new Vector2(side*.40f,-.025f),new Vector2(side*.46f,.48f),
+                    new Vector2(side*.37f,.28f),new Vector2(side*.46f,.48f),
                     Color.white,9,side*5).transform;
                 var shell=Child(features[2].transform,"Hardened skin");
                 for(int k=0;k<3;k++)
                     Draw(shell,"Bark plate "+k,CreatureVisualArt.Part.Plate,
-                        new Vector2(side*(k==1?.35f:.29f),.17f-k*.225f),
-                        new Vector2(side*.27f,.34f),Color.white,13+k,side*(16-k*12));
+                        new Vector2(side*(k==1?.36f:.32f),.06f-k*.125f),
+                        new Vector2(side*.21f,.26f),Color.white,10,side*(16-k*12));
                 var glide=Child(features[3].transform,"Grown membranes");
                 membranes[s]=Draw(glide,"Petal membrane",CreatureVisualArt.Part.Membrane,
-                    new Vector2(side*.285f,.075f),new Vector2(side*.36f,.52f),
+                    new Vector2(side*.23f,.12f),new Vector2(side*.36f,.52f),
                     Color.white,8,side*64).transform;
             }
             for(int i=0;i<4;i++)
@@ -254,8 +243,9 @@ namespace Regrow
             Pulse=squash=squashVelocity=0;
             body.localScale=bodyScale;body.localPosition=bodyPosition;body.localRotation=bodyRotation;
             lastVelocity=Vector2.zero;lastPosition=transform.position;lastGrounded=player.Grounded;
-            if(eyes)eyes.localScale=Vector3.one;
-            glideOpen=0;blinkAge=-1;
+            glideOpen = stride = strideWeight = 0;
+            ShowCostume(player.ActiveForm);
+            AnimateCourier(Vector2.zero, 0);
             Refresh();
             ClearMotes();
         }
@@ -319,16 +309,13 @@ namespace Regrow
             float bob=grounded?Mathf.Sin(Time.time*2.1f)*.009f:0;
             body.localPosition=bodyPosition+Vector3.up*(bob+footOffset);
             body.localRotation=bodyRotation*Quaternion.Euler(0,0,-travel*(player.Locked?.6f:3.2f));
-            look=Mathf.Lerp(look,travel*.04f,blend);
-            face.localPosition=new Vector3(look,0,0);
-            sprout.localRotation=Quaternion.Euler(0,0,Mathf.Sin(Time.time*1.8f)*3-travel*5);
+            AnimateCourier(velocity, dt);
             shadow.gameObject.SetActive(grounded);
             Color light=new Color(.85f,1,.65f,.32f+regrow*2+Pulse);
             glow.color=light;
             glow.transform.localScale=new Vector3(.29f,.31f,1)*(1+regrow*2);
             Pulse=Mathf.MoveTowards(Pulse,0,dt*.7f);
             AnimateTraits(velocity,dt);
-            Blink(dt);
             AnimateMotes(dt);
             lastGrounded=grounded;lastVelocity=velocity;lastPosition=transform.position;
         }
@@ -361,19 +348,37 @@ namespace Regrow
             }
         }
 
-        void Blink(float dt)
+        void ShowCostume(TraitType? form)
         {
-            blinkDelay-=dt;
-            if(blinkDelay<=0){blinkAge=0;blinkDelay=2.8f+(float)random.NextDouble()*3.2f;}
-            float openness=1;
-            if(blinkAge>=0)
+            int index = form.HasValue ? (int)form.Value + 1 : 0;
+            if (index == shownCostume) return;
+            var sprite = costumes[index];
+            if (!sprite) throw new System.InvalidOperationException("Missing REGROW courier costume " + index);
+            shownCostume = index;
+            courier.sprite = sprite;
+            const float height = 1.48f;
+            courier.transform.localScale = Vector3.one * (height / sprite.bounds.size.y);
+            courier.transform.localPosition = new Vector3(0, -.49f + height / 2f, 0);
+            if (ready && form.HasValue)
             {
-                blinkAge+=dt;
-                openness=1-Mathf.Sin(Mathf.Clamp01(blinkAge/.15f)*Mathf.PI)*.94f;
-                if(blinkAge>=.15f)blinkAge=-1;
+                Pulse = .18f;
+                Emit(6, TraitColor((int)form.Value), .9f);
             }
-            eyes.localScale=new Vector3(1,openness,1);
-            eyes.localPosition=new Vector3(0,.155f*(1-openness),0);
+        }
+
+        void AnimateCourier(Vector2 velocity, float dt)
+        {
+            ShowCostume(player.ActiveForm);
+            courier.flipX = facing < 0;
+            float groundSpeed = player.Grounded && !player.Locked ? Mathf.Abs(velocity.x) : 0;
+            float amount = Mathf.Clamp01(groundSpeed / Mathf.Max(1, player.speed));
+            strideWeight = Mathf.MoveTowards(strideWeight, amount, dt * 12);
+            stride += groundSpeed * dt * 7.5f;
+            if (pose != null)
+            {
+                pose.SetVector(StepPose, new Vector4(Mathf.Sin(stride), Mathf.Cos(stride), strideWeight, 0));
+                courier.SetPropertyBlock(pose);
+            }
         }
 
         void SetTrait(int index,float scale,float alpha)

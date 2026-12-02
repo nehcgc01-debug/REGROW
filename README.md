@@ -1,87 +1,28 @@
 # REGROW
 
-**Theme:** Regrowth  
-**Engine:** Unity 6.3 LTS (project targets 6000.3.13f1)  
-**Language:** C#  
-**Genre:** 2D platform puzzle game  
-**Platform:** Windows desktop  
-**Target playtime:** 5–10 minutes; timing still needs a human playthrough.
+![Seedling and the four material forms](Docs/forms.jpg)
 
-A shapeshifting organism can maintain only two biological adaptations. As its environment changes, it must sacrifice old traits and regrow new ones to survive.
+A short 2D platform adventure for Windows. Carry two adaptations through a forest that changes from living bark to deep water, amber thorns and airborne silk. The seeds teach your heroine a form. Touching its material brings that form to life.
 
-## Open and play
+**[Download REGROW v0.2.0 for Windows x64](https://github.com/nehcgc01-debug/REGROW/releases/download/v0.2.0/REGROW-Windows-x64-v0.2.0.zip)** · [Release notes](https://github.com/nehcgc01-debug/REGROW/releases/tag/v0.2.0) · [Playtest results](TESTING.md)
 
-1. In Unity Hub, choose **Add project from disk** and select this `REGROW` folder (the folder containing `Assets`, `Packages`, and `ProjectSettings`).
-2. Open it with **Unity 6.3 LTS**, preferably 6000.3.13f1 or a later 6000.3 patch. Allow Unity to import the built-in uGUI package.
-3. Open **Assets/Scenes/Game.unity** and press **Play**.
+Extract the whole ZIP and open **REGROW.exe**. Keep the data folder, runtime folders and DLLs beside it. Unity is bundled with the game.
 
-**No manual Inspector wiring is required.** The included scene assembles its complete, deterministic world in `GameBootstrap.Awake`: player, camera, physics, four nodes, water, thorns, checkpoints, Canvas UI and ending meadow. Before Play, the unbaked scene contains one bootstrap object. This is intentional.
+中文试玩方法：完整解压 Windows ZIP，双击 **REGROW.exe**。在发光种子旁按 **E** 学习形态。角色可以同时保留两种能力，碰到对应材料时自动变身。死亡会回到最近的检查点，恢复在那里保存的能力组合。
 
-**Tools → REGROW → Build Game is optional for playing.** Run it outside Play mode to bake the world into editable scene objects, save four trait assets, generated sprite textures, a player prefab and four node prefabs, and configure the build scene. It replaces `Assets/Scenes/Game.unity`; preserve any hand-edited version before rebuilding. The baker can be run again without manually reconnecting anything.
+| Material | Adaptation | How to use it |
+| --- | --- | --- |
+| Living bark | Clinger | Hold toward the wall or hold Space on the vine to climb. |
+| Deep water | Gills | Swim through the flood. Tap Space to rise over submerged ledges. |
+| Amber thorns | Shell | Cross the thorns in protective armor. Jump over the raised roots. |
+| Wind silk | Glide | Take a running jump at the last ledge and hold Space as you fall. |
 
-For a Windows executable, use **Tools → REGROW → Build Windows**. It bakes the scene and writes `Builds/Windows/REGROW.exe`; Windows Build Support must be installed. Ship that entire Windows folder, not just the executable.
+Move with **A/D** or **←/→**. **Space** jumps. At a seed, press **E**, then click the adaptation to release or grow. **Esc** closes the choice or pauses the game. You can take the low Shell route through the thorn field or keep Clinger and use the marked high vine.
 
-## Controls
+## Open the project
 
-| Input | Action |
-|---|---|
-| A / D or Left / Right | Move |
-| Space | Jump; tap in water to swim upward |
-| Hold toward a striped wall | Climb with Clinger; holding Space also climbs |
-| Hold Space while falling | Glide with Glide Membrane |
-| E | Open a nearby regrowth node |
-| Mouse | Choose a trait to sacrifice, regrow, or close the panel |
-| Esc | Close regrowth, or pause / resume |
+[Windows gameplay screenshots](Docs/windows-playthrough.jpg)
 
-Pause and ending panels provide Restart and Quit. Quit exits Play mode in the editor.
+Add the extracted source directory in Unity Hub and use **Unity 6000.3.13f1 (8c4f11e4fb20)**. Open `Assets/Scenes/Game.unity` and press Play. The bootstrap builds the level when the scene starts. **Tools → REGROW → Build Windows** builds this scene into `Builds/Windows`. **Tools → REGROW → Run Smoke Test** runs the opt-in editor checks.
 
-## The four adaptations
-
-| Adaptation | Ability | Visible feature |
-|---|---|---|
-| Clinger | Climb the living wall | Pale root tendrils |
-| Gills | Survive deep water and swim | Turquoise fins |
-| Shell | Cross thorn fields | Amber body plates |
-| Glide Membrane | Cap downward speed while Space is held | Lavender leaves |
-
-There are exactly two slots. A third adaptation opens a sacrifice choice; replacing a trait updates both abilities and appearance. Duplicate traits cannot be equipped.
-
-## One continuous level
-
-1. **Awakening:** learn movement and two short jumps. Grow Clinger at the first pod, hold toward the striped wall, and climb out. A root memory records your checkpoint.
-2. **Flooded Growth:** grow Gills before the water, then traverse submerged steps. Tap Space to swim upward. On dry land, the Shell pod requires your first sacrifice; Clinger is the intended choice.
-3. **The Withered Land:** cross thorns and hop the raised root beds with Shell. At the last pod, give up Gills for Glide Membrane. Run to the cliff, jump, and hold Space while falling across the gap. Continue to the barren meadow and watch it regrow.
-
-Either sacrifice choice at the last two pods permits forward progress: there are no required climbs after Shell, and no water or thorns after the Glide pod. Nodes remain reusable. Every node records a safe position before opening; after transformation it records the new body. Death restores the last recorded position and traits in about 0.3 seconds. Mid-region checkpoints shorten retries.
-
-The theme is expressed by two mandatory replacements: reaching each new environment requires letting go of an ability that served the previous environment. The final regrowth brings life back to the landscape.
-
-## Project structure
-
-```text
-Assets/
-  Scenes/Game.unity             Playable entry scene
-  Editor/                      Scene / Windows builder and smoke-test menu
-  Scripts/
-    Player/                    Movement, trait capacity, biological visuals
-    Traits/                    TraitType and TraitDefinition ScriptableObject
-    World/                     Nodes, water, hazards, climbing, checkpoints, ending
-    UI/                        Canvas regrowth, HUD, pause / ending
-    Systems/                   Session state, camera, one-level factory, effects
-    Diagnostics/               Opt-in editor smoke test; excluded from builds
-  Art/Placeholder/             Generated by Build Game
-  ScriptableObjects/Traits/    Generated by Build Game
-  Prefabs/                    Generated by Build Game
-Packages/manifest.json         Built-in modules and uGUI only
-ProjectSettings/               Unity version, layers, input, build scene
-```
-
-Generated shapes and synthesized tones are self-contained; no external art or audio downloads are needed. Legacy keyboard input is explicitly selected. Canvas uses Unity's built-in font and uGUI Text, avoiding a TextMeshPro resource import.
-
-## Verification status — please read
-
-The installed editor on the development machine was **6000.6.3f1**, not 6.3 LTS, and refused to run because **no valid Unity Editor license was available**. The project version remains 6000.3.13f1; it was not upgraded with that editor.
-
-Completed: C# compilation of runtime and editor sources against the installed Unity assemblies, plus **19 managed trait-logic checks**. Runtime sources compiled without warnings; editor code uses API overloads supported by 6.3 that the newer editor marks obsolete.
-
-**Not verified:** Unity import, actual Play mode, physics, visual layout, the full playthrough, restart, and the Windows player build. No executable is included. This is an implemented project awaiting engine validation, not a claim that every completion criterion passed. See `TESTING.md` and run **Tools → REGROW → Run Smoke Test** after activating Unity.
+The heroine and her costumes are original AI-assisted artwork created for REGROW. The project uses its own platform layout, adaptations and characters.

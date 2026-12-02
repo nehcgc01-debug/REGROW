@@ -18,6 +18,8 @@ namespace Regrow {
    var traits=GameManager.I.player.Traits.GetEquippedTraits(); bool has=GameManager.I.player.Traits.HasTrait(node.trait.type);bool full=traits.Count==2;
    choiceText.text=has?"This adaptation already lives in you.":full?"There is room for two adaptations.\nChoose one to release, and let something new grow.":"A new way to meet the world.\nYour body can hold two adaptations.";
    grow.gameObject.SetActive(!has&&!full);first.gameObject.SetActive(!has&&full);second.gameObject.SetActive(!has&&full);
+   var events=UnityEngine.EventSystems.EventSystem.current;
+   if(events){var initial=has?close:full?first:grow;events.SetSelectedGameObject(initial.gameObject);}
    if(full){first.GetComponentInChildren<Text>().text="Release "+traits[0].displayName;second.GetComponentInChildren<Text>().text="Release "+traits[1].displayName;if(firstIcon)firstIcon.sprite=StorybookArt.TraitIcon(traits[0].type);if(secondIcon)secondIcon.sprite=StorybookArt.TraitIcon(traits[1].type);}
   }
   public void Choose(int index){if(!Current)return;var traits=GameManager.I.player.Traits;var old=index>=0&&index<traits.GetEquippedTraits().Count?traits.GetEquippedTraits()[index]:null;var next=Current.trait;panel.SetActive(false);Current=null;GameManager.I.StartRegrowth(old,next);}

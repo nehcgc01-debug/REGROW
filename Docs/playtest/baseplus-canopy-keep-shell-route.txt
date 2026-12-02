@@ -1,0 +1,70 @@
+0.02 spawn x=2.00 y=0.66 dy=-1.18 checkpoint=2.0 deaths=0 swaps=0 traits= | PASS: fresh start with empty trait slots
+5.14 spawn x=20.20 y=0.50 dy=0.00 checkpoint=2.0 deaths=0 swaps=0 traits= | progress
+6.16 spawn x=23.87 y=0.50 dy=0.00 checkpoint=2.0 deaths=0 swaps=0 traits= | PASS: within interaction distance Clinger
+6.18 spawn x=23.93 y=0.50 dy=0.00 checkpoint=24.0 deaths=0 swaps=0 traits= | PASS: modal open
+6.18 spawn x=23.93 y=0.50 dy=0.00 checkpoint=24.0 deaths=0 swaps=0 traits= | PASS: available regrowth button
+6.94 spawn x=23.93 y=0.50 dy=0.00 checkpoint=24.0 deaths=0 swaps=0 traits=Clinger | PASS: equipped Clinger; released 
+6.94 spawn x=23.93 y=0.50 dy=0.00 checkpoint=24.0 deaths=0 swaps=0 traits=Clinger | PASS: visible trait roots match equipment
+15.34 wall x=43.86 y=14.51 dy=0.00 checkpoint=36.0 deaths=0 swaps=0 traits=Clinger | progress
+18.14 wall x=53.94 y=14.51 dy=0.00 checkpoint=36.0 deaths=0 swaps=0 traits=Clinger | PASS: climbed 14-unit wall
+18.14 flood without gills x=53.94 y=14.51 dy=0.00 checkpoint=36.0 deaths=0 swaps=0 traits=Clinger | PASS: within interaction distance Gills
+18.16 flood without gills x=53.99 y=14.51 dy=0.00 checkpoint=54.0 deaths=0 swaps=0 traits=Clinger | PASS: modal open
+21.08 flood without gills x=54.00 y=14.79 dy=-0.59 checkpoint=54.0 deaths=1 swaps=0 traits=Clinger | PASS: natural hazard death restored correct checkpoint
+21.08 flood without gills x=54.00 y=14.79 dy=-0.59 checkpoint=54.0 deaths=1 swaps=0 traits=Clinger | PASS: saved body restored
+21.08 flood without gills x=54.00 y=14.79 dy=-0.59 checkpoint=54.0 deaths=1 swaps=0 traits=Clinger | PASS: visible trait roots match equipment
+21.08 flood without gills x=54.00 y=14.79 dy=-0.59 checkpoint=54.0 deaths=1 swaps=0 traits=Clinger | PASS: within interaction distance Gills
+21.10 flood without gills x=54.00 y=14.76 dy=-1.18 checkpoint=54.0 deaths=1 swaps=0 traits=Clinger | PASS: modal open
+21.10 flood without gills x=54.00 y=14.76 dy=-1.18 checkpoint=54.0 deaths=1 swaps=0 traits=Clinger | PASS: available regrowth button
+21.86 flood without gills x=54.00 y=14.75 dy=-0.59 checkpoint=54.0 deaths=1 swaps=0 traits=Clinger+Gills | PASS: equipped Gills; released 
+21.86 flood without gills x=54.00 y=14.75 dy=-0.59 checkpoint=54.0 deaths=1 swaps=0 traits=Clinger+Gills | PASS: visible trait roots match equipment
+25.54 swim x=66.06 y=16.97 dy=-6.15 checkpoint=54.0 deaths=1 swaps=0 traits=Clinger+Gills | progress
+32.68 swim x=87.28 y=17.42 dy=-5.24 checkpoint=54.0 deaths=1 swaps=0 traits=Clinger+Gills | progress
+39.82 swim x=108.47 y=17.86 dy=-3.98 checkpoint=54.0 deaths=1 swaps=0 traits=Clinger+Gills | progress
+46.96 swim x=129.54 y=18.46 dy=0.32 checkpoint=54.0 deaths=1 swaps=0 traits=Clinger+Gills | progress
+54.10 swim x=150.67 y=18.10 dy=3.16 checkpoint=54.0 deaths=1 swaps=0 traits=Clinger+Gills | progress
+61.24 swim x=171.82 y=17.27 dy=5.42 checkpoint=54.0 deaths=1 swaps=0 traits=Clinger+Gills | progress
+68.38 swim x=192.95 y=17.09 dy=-5.78 checkpoint=54.0 deaths=1 swaps=0 traits=Clinger+Gills | progress
+75.52 swim x=214.14 y=17.63 dy=-4.52 checkpoint=54.0 deaths=1 swaps=0 traits=Clinger+Gills | progress
+82.66 swim x=235.29 y=18.35 dy=-2.40 checkpoint=54.0 deaths=1 swaps=0 traits=Clinger+Gills | progress
+89.80 swim x=257.62 y=14.51 dy=0.00 checkpoint=54.0 deaths=1 swaps=0 traits=Clinger+Gills | progress
+94.30 swim x=273.81 y=14.51 dy=0.00 checkpoint=263.0 deaths=1 swaps=0 traits=Clinger+Gills | PASS: completed entire flooded region
+94.30 thorns before shell x=273.81 y=14.51 dy=0.00 checkpoint=263.0 deaths=1 swaps=0 traits=Clinger+Gills | PASS: within interaction distance Shell
+94.32 thorns before shell x=273.87 y=14.51 dy=0.00 checkpoint=274.0 deaths=1 swaps=0 traits=Clinger+Gills | PASS: modal open
+95.92 thorns before shell x=279.37 y=14.51 dy=0.00 checkpoint=274.0 deaths=1 swaps=0 traits=Clinger+Gills | progress
+99.42 thorns before shell x=274.00 y=14.79 dy=-0.59 checkpoint=274.0 deaths=2 swaps=0 traits=Clinger+Gills | PASS: natural hazard death restored correct checkpoint
+99.42 thorns before shell x=274.00 y=14.79 dy=-0.59 checkpoint=274.0 deaths=2 swaps=0 traits=Clinger+Gills | PASS: saved body restored
+99.42 thorns before shell x=274.00 y=14.79 dy=-0.59 checkpoint=274.0 deaths=2 swaps=0 traits=Clinger+Gills | PASS: visible trait roots match equipment
+99.42 thorns before shell x=274.00 y=14.79 dy=-0.59 checkpoint=274.0 deaths=2 swaps=0 traits=Clinger+Gills | PASS: within interaction distance Shell
+99.44 thorns before shell x=274.00 y=14.76 dy=-1.18 checkpoint=274.0 deaths=2 swaps=0 traits=Clinger+Gills | PASS: modal open
+99.44 thorns before shell x=274.00 y=14.76 dy=-1.18 checkpoint=274.0 deaths=2 swaps=0 traits=Clinger+Gills | PASS: available regrowth button
+100.20 thorns before shell x=274.00 y=14.75 dy=-0.59 checkpoint=274.0 deaths=2 swaps=1 traits=Clinger+Shell | PASS: equipped Shell; released Gills
+100.20 thorns before shell x=274.00 y=14.75 dy=-0.59 checkpoint=274.0 deaths=2 swaps=1 traits=Clinger+Shell | PASS: visible trait roots match equipment
+100.20 thorns before shell x=274.00 y=14.75 dy=-0.59 checkpoint=274.0 deaths=2 swaps=1 traits=Clinger+Shell | PASS: first sacrifice
+108.16 thorns protected x=302.39 y=14.51 dy=0.00 checkpoint=274.0 deaths=2 swaps=1 traits=Clinger+Shell | progress
+114.28 thorns protected x=322.89 y=14.51 dy=0.00 checkpoint=274.0 deaths=2 swaps=1 traits=Clinger+Shell | progress
+120.30 thorns protected x=338.87 y=20.51 dy=0.00 checkpoint=274.0 deaths=2 swaps=1 traits=Clinger+Shell | PASS: first optional canopy perch
+122.24 thorns protected x=345.83 y=21.51 dy=0.00 checkpoint=274.0 deaths=2 swaps=1 traits=Clinger+Shell | PASS: second optional canopy perch
+122.44 thorns protected x=346.54 y=23.05 dy=6.20 checkpoint=274.0 deaths=2 swaps=1 traits=Clinger+Shell | progress
+123.96 thorns protected x=352.01 y=21.01 dy=0.00 checkpoint=274.0 deaths=2 swaps=1 traits=Clinger+Shell | PASS: third optional canopy perch
+128.56 thorns protected x=367.08 y=14.50 dy=0.00 checkpoint=274.0 deaths=2 swaps=1 traits=Clinger+Shell | progress
+134.68 thorns protected x=387.52 y=14.51 dy=0.00 checkpoint=374.0 deaths=2 swaps=1 traits=Clinger+Shell | progress
+140.80 thorns protected x=407.96 y=14.51 dy=0.00 checkpoint=374.0 deaths=2 swaps=1 traits=Clinger+Shell | progress
+146.92 thorns protected x=428.40 y=14.51 dy=0.00 checkpoint=374.0 deaths=2 swaps=1 traits=Clinger+Shell | progress
+153.04 thorns protected x=448.84 y=14.51 dy=0.00 checkpoint=374.0 deaths=2 swaps=1 traits=Clinger+Shell | progress
+159.16 thorns protected x=470.87 y=14.51 dy=0.00 checkpoint=471.0 deaths=2 swaps=1 traits=Clinger+Shell | progress
+161.72 thorns protected x=480.08 y=14.51 dy=0.00 checkpoint=471.0 deaths=2 swaps=1 traits=Clinger+Shell | PASS: crossed all protected thorns
+161.72 thorns protected x=480.08 y=14.51 dy=0.00 checkpoint=471.0 deaths=2 swaps=1 traits=Clinger+Shell | PASS: within interaction distance Glide
+161.74 thorns protected x=480.13 y=14.51 dy=0.00 checkpoint=480.0 deaths=2 swaps=1 traits=Clinger+Shell | PASS: modal open
+161.74 thorns protected x=480.13 y=14.51 dy=0.00 checkpoint=480.0 deaths=2 swaps=1 traits=Clinger+Shell | PASS: available regrowth button
+162.50 thorns protected x=480.13 y=14.51 dy=0.00 checkpoint=480.0 deaths=2 swaps=2 traits=Glide+Shell | PASS: equipped Glide; released Clinger
+162.50 thorns protected x=480.13 y=14.51 dy=0.00 checkpoint=480.0 deaths=2 swaps=2 traits=Glide+Shell | PASS: visible trait roots match equipment
+162.50 thorns protected x=480.13 y=14.51 dy=0.00 checkpoint=480.0 deaths=2 swaps=2 traits=Glide+Shell | PASS: second sacrifice
+166.30 gap intentional fall x=493.63 y=14.51 dy=0.00 checkpoint=480.0 deaths=2 swaps=2 traits=Glide+Shell | progress
+168.36 gap intentional fall x=480.00 y=14.79 dy=-0.59 checkpoint=480.0 deaths=3 swaps=2 traits=Glide+Shell | PASS: natural hazard death restored correct checkpoint
+168.36 gap intentional fall x=480.00 y=14.79 dy=-0.59 checkpoint=480.0 deaths=3 swaps=2 traits=Glide+Shell | PASS: saved body restored
+168.36 gap intentional fall x=480.00 y=14.79 dy=-0.59 checkpoint=480.0 deaths=3 swaps=2 traits=Glide+Shell | PASS: visible trait roots match equipment
+172.52 final glide x=494.71 y=14.51 dy=0.00 checkpoint=480.0 deaths=3 swaps=2 traits=Glide+Shell | PASS: running takeoff on ledge
+178.54 final glide x=516.36 y=3.87 dy=-2.29 checkpoint=480.0 deaths=3 swaps=2 traits=Glide+Shell | progress
+179.42 final glide x=519.53 y=1.85 dy=-2.29 checkpoint=480.0 deaths=3 swaps=2 traits=Glide+Shell | PASS: jumped at x=494.71, apex=16.64, crossed gap under own power, descent range -2.29..-0.27
+186.96 ending x=529.11 y=0.50 dy=0.00 checkpoint=522.0 deaths=3 swaps=2 traits=Glide+Shell | PASS: ending panel and all meadow plants
+186.96 ending x=529.11 y=0.50 dy=0.00 checkpoint=522.0 deaths=3 swaps=2 traits=Glide+Shell | SUCCESS
