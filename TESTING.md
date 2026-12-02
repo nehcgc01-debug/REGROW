@@ -1,4 +1,26 @@
-# Willow Weir · Windows v0.3.0
+# Living Adaptations · Windows v0.4.0
+
+## Willow Weir with the HUD hidden
+
+The Windows test player recorded 285 consecutive frames of the gameplay camera at 25 fps. The overlay and the floating instructions were omitted for this capture. The 11.40-second close-up follows the character using crops of those same frames. [Watch the uninterrupted recording](Docs/willow-weir-v04.webp)
+
+In a separate visual check, an AI reviewer saw four shuffled, unlabelled filmstrips and identified landing, swimming, taking off and climbing in order. A single still of the crouch could also look like preparation for a jump. The preceding airborne frame made the landing clear.
+
+The east perch exposed a missed landing pose when vertical velocity returned to zero before the ground check registered contact. The rig now remembers peak downward speed through the jump. Both perches showed the new planted-foot landing and bent knees in rendered frames.
+
+## Growth and contact
+
+The Windows test driver compared the roots of the rendered organs with independent barycentric samples of the character mesh. Across 1,957 sampled frames on the main route, maximum root separation rounded to 0.0000 world units. The measurements covered both facing directions, changes of costume and ability replacement. During the return climb the newly growing tendril tip travelled toward its contact point. Once extended, the tip stayed at the same wall location as the body rose. In 102 samples of the held glide, the membrane met the wrist within 0.0001 world units. [Four rendered forms](Docs/v04-adaptations.jpg)
+
+## Whole-game verification
+
+The packaged Windows x64 player was extracted into an empty directory and driven with keyboard and mouse from the opening to the meadow. The run missed the first weir jump, swam back to the return vine, crossed both dry perches and continued downstream. It released Clinger for Shell and Gills for Glide. Deliberately missing the final gap restored Shell and Glide at the seed. The retry reached the ending with two sacrifices and one return. Restart reopened the first area with zero equipped traits. [Cropped footage from the shipping window](Docs/v04-windows-weir.webp) · [Ending screen](Docs/v04-ending.jpg)
+
+Five additional Windows runs passed 351 assertions, including water and thorn deaths, equipment restoration, the final glide, the ending and restart. Direct3D 11 covered all four choices on the [ground, keeping Shell](Docs/playtest/v04/ground-keep-shell.txt), [ground, releasing Shell](Docs/playtest/v04/ground-release-shell.txt), [canopy, keeping Shell](Docs/playtest/v04/canopy-keep-shell.txt) and [canopy, releasing Shell](Docs/playtest/v04/canopy-release-shell.txt) routes. [Direct3D 12 ground run](Docs/playtest/v04/d3d12-ground.txt)
+
+The Unity 6000.3.13f1 editor passed 563 smoke checks. The Windows build reported zero build errors and zero build warnings. Rendering was tested on an NVIDIA GeForce RTX 3070 Ti Laptop GPU.
+
+## Earlier release · Willow Weir v0.3.0
 
 Tested on Windows with Unity 6000.3.13f1 and an NVIDIA GeForce RTX 3070 Ti Laptop GPU.
 

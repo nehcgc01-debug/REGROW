@@ -21,11 +21,7 @@ namespace Regrow
         SpriteRenderer shadow;
         CourierRig courierRig;
         SpriteRenderer glow;
-        readonly Transform[] tendrils = new Transform[6];
-        readonly Transform[] frills = new Transform[2];
-        readonly Transform[] membranes = new Transform[2];
-        readonly SpriteRenderer[][] traitRenderers = new SpriteRenderer[4][];
-        readonly Color[][] traitColors = new Color[4][];
+        CourierOrgans organs;
         readonly List<Mote> motes = new List<Mote>(24);
         readonly System.Random random = new System.Random(131);
         Vector3 bodyScale, bodyPosition, lastPosition;
@@ -74,6 +70,7 @@ namespace Regrow
         {
             if (traits) traits.Changed -= Refresh;
             if (moteRoot) Destroy(moteRoot.gameObject);
+            organs?.Dispose();
             courierRig?.Dispose();
         }
 
@@ -109,38 +106,7 @@ namespace Regrow
                 new Color(1,.94f,.68f,.3f), 13);
             shadow = Draw(transform, "Foot shade", CreatureVisualArt.Part.Mote,
                 Vector2.zero, Vector2.one, new Color(.03f,.09f,.11f,.8f), 6);
-            for (int s=0;s<2;s++)
-            {
-                int side=s==0?-1:1;
-                var roots=Child(features[0].transform,"Grown roots");
-                for(int k=0;k<3;k++)
-                    tendrils[s*3+k]=Draw(roots,"Root "+k,CreatureVisualArt.Part.Root,
-                        new Vector2(side*(.30f+k*.025f),-.11f+k*.035f),
-                        new Vector2(side*(.46f+k*.09f),.55f-k*.065f),
-                        Color.white,9,side*(k*25-20)).transform;
-                var gills=Child(features[1].transform,"Grown frills");
-                frills[s]=Draw(gills,"Breathing frill",CreatureVisualArt.Part.Frill,
-                    new Vector2(side*.37f,.28f),new Vector2(side*.46f,.48f),
-                    Color.white,9,side*5).transform;
-                var shell=Child(features[2].transform,"Hardened skin");
-                for(int k=0;k<3;k++)
-                    Draw(shell,"Bark plate "+k,CreatureVisualArt.Part.Plate,
-                        new Vector2(side*(k==1?.36f:.32f),.06f-k*.125f),
-                        new Vector2(side*.21f,.26f),Color.white,10,side*(16-k*12));
-                var glide=Child(features[3].transform,"Grown membranes");
-                membranes[s]=Draw(glide,"Petal membrane",CreatureVisualArt.Part.Membrane,
-                    new Vector2(side*.23f,.12f),new Vector2(side*.36f,.52f),
-                    Color.white,8,side*64).transform;
-            }
-            for(int i=0;i<4;i++)
-            {
-                var all=features[i].GetComponentsInChildren<SpriteRenderer>(true);
-                var visible=new List<SpriteRenderer>();
-                foreach(var renderer in all)if(renderer.enabled)visible.Add(renderer);
-                traitRenderers[i]=visible.ToArray();
-                traitColors[i]=new Color[visible.Count];
-                for(int j=0;j<visible.Count;j++)traitColors[i][j]=visible[j].color;
-            }
+            organs = new CourierOrgans(body, ownedRoots, courierRig, glow.sharedMaterial);
             moteRoot=new GameObject("Creature motes").transform;
             moteRoot.SetParent(transform.parent,true);
         }
@@ -193,8 +159,6 @@ namespace Regrow
                 if(ownedRoots[i].gameObject.activeSelf!=equipped)ownedRoots[i].gameObject.SetActive(equipped);
                 if(equipped)VisibleTraitMask|=1<<i;
                 features[i]=ownedRoots[i].gameObject;
-                if(traitRenderers[i]!=null)foreach(var renderer in traitRenderers[i])
-                    if(renderer)renderer.enabled=equipped;
             }
         }
 
@@ -230,6 +194,8 @@ namespace Regrow
             courierRig.Animate(player, Vector2.zero, facing, 0, 0);
             PlaceShadow();
             Refresh();
+            organs.Reset();
+            organs.Animate(player, facing, 0, 0);
             ClearMotes();
         }
 
@@ -300,34 +266,10 @@ namespace Regrow
             glow.color=light;
             glow.transform.localScale=new Vector3(.29f,.31f,1)*(1+regrow*2);
             Pulse=Mathf.MoveTowards(Pulse,0,dt*.7f);
-            AnimateTraits(spread,dt);
+            glideOpen = Mathf.Lerp(glideOpen, spread, 1 - Mathf.Exp(-dt * 14));
+            organs.Animate(player, facing, dt, glideOpen);
             AnimateMotes(dt);
             lastGrounded=grounded;lastVelocity=velocity;lastPosition=transform.position;
-        }
-
-        void AnimateTraits(float spread,float dt)
-        {
-            for(int i=0;i<tendrils.Length;i++)if(tendrils[i])
-            {
-                int side=i<3?-1:1,k=i%3;
-                float grip=Mathf.Sin(Time.time*(player.IsClimbing?11:4)+k*1.1f);
-                tendrils[i].localRotation=Quaternion.Euler(0,0,side*(k*25-20)+grip*(player.IsClimbing?8:2.5f));
-            }
-            for(int i=0;i<frills.Length;i++)if(frills[i])
-            {
-                int side=i==0?-1:1;
-                float wave=Mathf.Sin(Time.time*(player.InWater?5:2.8f)+i*.3f);
-                frills[i].localScale=new Vector3(side*.46f,.48f*(1+wave*.045f),1);
-                frills[i].localRotation=Quaternion.Euler(0,0,side*(5+wave*(player.InWater?5:2)));
-            }
-            glideOpen=Mathf.Lerp(glideOpen,spread,1-Mathf.Exp(-dt*10));
-            for(int i=0;i<membranes.Length;i++)if(membranes[i])
-            {
-                int side=i==0?-1:1;
-                membranes[i].localScale=new Vector3(side*Mathf.Lerp(.36f,.92f,glideOpen),
-                    Mathf.Lerp(.52f,.74f,glideOpen),1);
-                membranes[i].localRotation=Quaternion.Euler(0,0,side*Mathf.Lerp(64,5+Mathf.Sin(Time.time*4)*2,glideOpen));
-            }
         }
 
         float WindSpread(Vector2 velocity)
@@ -369,10 +311,7 @@ namespace Regrow
             if(!traits.HasTrait((TraitType)index))
             {ownedRoots[index].gameObject.SetActive(false);return;}
             ownedRoots[index].localScale=Vector3.one*scale;
-            var renderers=traitRenderers[index];
-            if(renderers==null)return;
-            for(int i=0;i<renderers.Length;i++)if(renderers[i])
-            {var c=traitColors[index][i];c.a*=alpha;renderers[i].color=c;}
+            organs.SetOpacity(index, alpha);
         }
         static Color TraitColor(int index)=>index==0?CreatureVisualArt.Roots:
             index==1?CreatureVisualArt.Gills:index==2?CreatureVisualArt.Shell:CreatureVisualArt.Glide;

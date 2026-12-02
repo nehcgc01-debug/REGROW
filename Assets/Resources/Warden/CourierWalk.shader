@@ -24,56 +24,12 @@ Shader "Regrow/Courier Walk"
         Pass
         {
             CGPROGRAM
-            #pragma vertex CourierVertex
+            #pragma vertex SpriteVert
             #pragma fragment CourierFragment
             #include "UnitySprites.cginc"
 
-            float4 _ArtSize, _StepPose, _LimbPose, _KneePose, _ClothPose, _SurfaceLight;
+            float4 _StepPose, _SurfaceLight;
             float4 _MainTex_TexelSize;
-
-            float2 Turn(float2 positionUV, float2 pivot, float angle)
-            {
-                float2 offset = (positionUV - pivot) * _ArtSize.xy;
-                float s, c;
-                sincos(angle, s, c);
-                return pivot + float2(offset.x * c - offset.y * s, offset.x * s + offset.y * c) / _ArtSize.xy;
-            }
-
-            v2f CourierVertex(appdata_t input)
-            {
-                float2 uv = input.texcoord, p = uv;
-                // Bind the boots to the shins and the shins to the hips. The centre
-                // between the two boots is transparent in every costume.
-                float nearSide = smoothstep(.46, .52, uv.x);
-                float2 hip = float2(lerp(.423, .568, nearSide), .223);
-                float2 knee = float2(lerp(.382, .586, nearSide), .132);
-                float leg = 1 - smoothstep(.175, .257, uv.y);
-                float shin = 1 - smoothstep(.099, .156, uv.y);
-                p = Turn(p, knee, lerp(_KneePose.x, _KneePose.y, nearSide) * shin);
-                p = Turn(p, hip, lerp(_LimbPose.x, _LimbPose.y, nearSide) * leg);
-
-                // The brooch and belt anchor the fabric. The hanging sleeves, cloak
-                // edges and hands travel together around their respective shoulders.
-                float sleeve = smoothstep(.09, .25, abs(uv.x - .50)) *
-                    smoothstep(.16, .242, uv.y) * (1 - smoothstep(.462, .535, uv.y));
-                float right = step(.50, uv.x);
-                float2 shoulder = float2(lerp(.39, .61, right), .49);
-                p = Turn(p, shoulder, lerp(_LimbPose.z, _LimbPose.w, right) * sleeve);
-                float hem = smoothstep(.09, .27, abs(uv.x - .50)) *
-                    smoothstep(.155, .225, uv.y) * (1 - smoothstep(.29, .48, uv.y));
-                p.x += hem * (.039 * _ClothPose.x + .012 * _ClothPose.w);
-                p.y += hem * (.033 * _ClothPose.y + .007 * _StepPose.y * (right * 2 - 1));
-
-                // Hair tips and sprout follow the skull a fraction of a beat later.
-                float tips = smoothstep(.17, .37, abs(uv.x - .53)) *
-                    smoothstep(.493, .56, uv.y) * (1 - smoothstep(.68, .82, uv.y));
-                float sprout = smoothstep(.87, .97, uv.y);
-                p.x += (tips * .051 + sprout * .051) * _ClothPose.x;
-                p.y += tips * (.024 * _ClothPose.y + .005 * _StepPose.x);
-                p = Turn(p, float2(.53, .528), _ClothPose.z * smoothstep(.50, .585, uv.y));
-                input.vertex.xy += p - uv;
-                return SpriteVert(input);
-            }
 
             fixed4 CourierFragment(v2f input) : SV_Target
             {

@@ -24,7 +24,7 @@ namespace Regrow {
    var visuals=p.GetComponent<PlayerTraitVisuals>();var capsule=p.GetComponent<CapsuleCollider2D>();
    Vector2 colliderSize=capsule.size;Vector3 physicsScale=p.transform.localScale;
    p.Teleport(new Vector2(24,.7f));traits.Restore(new[]{defs[0],defs[1]});yield return null;CheckVisualState("Two traits");
-   int rendererCount=visuals.body.GetComponentsInChildren<SpriteRenderer>(true).Length;
+   int rendererCount=visuals.body.GetComponentsInChildren<Renderer>(true).Length;
    for(int cycle=0;cycle<3;cycle++){
     var previous=cycle%2==0?defs[0]:defs[2];var next=cycle%2==0?defs[2]:defs[0];
     visuals.BeginRegrowth(previous,next);yield return new WaitForSeconds(.15f);
@@ -34,7 +34,7 @@ namespace Regrow {
     Check(growing>.06f&&growing<1,"New adaptation grows in");
     yield return new WaitForSeconds(.7f);CheckVisualState("Settled regrowth");
    }
-   Check(visuals.body.GetComponentsInChildren<SpriteRenderer>(true).Length==rendererCount,"Repeated growth does not accumulate art");
+   Check(visuals.body.GetComponentsInChildren<Renderer>(true).Length==rendererCount,"Repeated growth does not accumulate art");
    // Corrupt a public alias to reproduce a stale Inspector reference, then refresh.
    visuals.features[1]=visuals.features[2];visuals.Refresh();CheckVisualState("Stale alias repaired");
    traits.Restore(new[]{defs[0],defs[1]});visuals.BeginRegrowth(defs[0],defs[2]);traits.ReplaceTrait(defs[0],defs[2]);visuals.RegrowthApplied(true);
@@ -87,9 +87,9 @@ namespace Regrow {
    CheckVisualState("Respawn restored body");yield return CheckCanopy(defs);
    p.Teleport(new Vector2(503,14));p.TestHold=true;yield return new WaitForSeconds(.3f);Check(p.Body.linearVelocity.y < -3,"Ordinary falling");traits.AddTrait(defs[3]);yield return new WaitForSeconds(.15f);Check(p.Body.linearVelocity.y>=-1.71f&&p.Body.linearVelocity.y<=0,"Glide slows descent without ascent");p.TestHold=false;
    p.Teleport(new Vector2(274,14.7f));traits.Restore(new[]{defs[0],defs[1]});RegrowthNode shell=null;foreach(var n in FindObjectsByType<RegrowthNode>(FindObjectsSortMode.None))if(n.trait.type==TraitType.Shell)shell=n;shell.Open();yield return null;Check(gm.Busy&&gm.ui.panel.activeSelf,"Node modal locks movement");Check(gm.ui.title.text=="SHELL","Correct adaptation displayed");gm.ui.Choose(0);yield return new WaitForSeconds(.9f);Check(traits.GetEquippedTraits().Count==2&&traits.HasTrait(TraitType.Shell)&&!traits.HasTrait(TraitType.Clinger),"Sacrifice replaces immediately");Check(!gm.Busy&&!gm.ui.panel.activeSelf,"Regrowth restores control");var visuals=p.GetComponent<PlayerTraitVisuals>();Check(!visuals.features[0].activeSelf&&visuals.features[2].activeSelf,"Trait visuals track body");
-   int visualCount=visuals.body.GetComponentsInChildren<SpriteRenderer>(true).Length;shell.Open();yield return null;
+   int visualCount=visuals.body.GetComponentsInChildren<Renderer>(true).Length;shell.Open();yield return null;
    Check(!gm.ui.grow.gameObject.activeSelf&&!gm.ui.first.gameObject.activeSelf,"Reused equipped node cannot add duplicate trait");gm.ui.Close();CheckVisualState("Reused node");
-   Check(visuals.body.GetComponentsInChildren<SpriteRenderer>(true).Length==visualCount,"Reused node does not add art");
+   Check(visuals.body.GetComponentsInChildren<Renderer>(true).Length==visualCount,"Reused node does not add art");
    traits.RemoveTrait(defs[2]);gm.Respawn("Visual restoration check");yield return new WaitForSeconds(.5f);
    Check(traits.HasTrait(TraitType.Shell)&&!traits.HasTrait(TraitType.Clinger),"Respawn restores saved sacrificed body");CheckVisualState("Checkpoint restoration after sacrifice");
    p.Teleport(new Vector2(493,14.7f));traits.Restore(new[]{defs[2],defs[3]});p.TestMove=1;p.TestJump=true;p.TestHold=true;float deadline=Time.time+10;while(p.transform.position.x<521&&Time.time<deadline)yield return null;Check(p.transform.position.x>=521,"Final gap crossed with Glide");p.TestMove=0;p.TestHold=false;p.Teleport(new Vector2(531,1));yield return new WaitForSeconds(6);Check(gm.Ended&&gm.end.panel.activeSelf,"Ending completes");Check(gm.endingPlants[0].gameObject.activeSelf,"Meadow regrows");Debug.Log("REGROW SMOKE TEST: "+passed+" checks passed. Restart to play normally.");p.TestInput=false;Destroy(this);
