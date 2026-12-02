@@ -1,0 +1,119 @@
+0.02 spawn x=2.00 y=0.66 dy=-1.18 checkpoint=2.0 deaths=0 swaps=0 traits= | PASS: fresh start with empty trait slots
+5.08 spawn x=20.01 y=0.50 dy=0.00 checkpoint=2.0 deaths=0 swaps=0 traits= | progress
+6.16 spawn x=23.90 y=0.50 dy=0.00 checkpoint=2.0 deaths=0 swaps=0 traits= | PASS: within interaction distance Clinger
+6.18 spawn x=23.95 y=0.50 dy=0.00 checkpoint=24.0 deaths=0 swaps=0 traits= | PASS: modal open
+6.18 spawn x=23.95 y=0.50 dy=0.00 checkpoint=24.0 deaths=0 swaps=0 traits= | PASS: available regrowth button
+6.94 spawn x=23.95 y=0.50 dy=0.00 checkpoint=24.0 deaths=0 swaps=0 traits=Clinger | PASS: equipped Clinger; released 
+6.94 spawn x=23.95 y=0.50 dy=0.00 checkpoint=24.0 deaths=0 swaps=0 traits=Clinger | PASS: visible trait roots match equipment
+8.44 wall x=29.17 y=1.31 dy=4.50 checkpoint=24.0 deaths=0 swaps=0 traits=Clinger | material form Clinger
+8.66 wall x=29.60 y=2.30 dy=4.50 checkpoint=24.0 deaths=0 swaps=0 traits=Clinger | PASS: worn courier costume Bark
+8.66 wall x=29.60 y=2.30 dy=4.50 checkpoint=24.0 deaths=0 swaps=0 traits=Clinger | PASS: renderable articulated mesh with packaged CourierInk material on Bark
+14.58 wall x=41.20 y=14.51 dy=0.00 checkpoint=36.0 deaths=0 swaps=0 traits=Clinger | progress
+18.10 wall x=53.87 y=14.51 dy=0.00 checkpoint=36.0 deaths=0 swaps=0 traits=Clinger | PASS: climbed 14-unit wall
+18.10 flood without gills x=53.87 y=14.51 dy=0.00 checkpoint=36.0 deaths=0 swaps=0 traits=Clinger | PASS: within interaction distance Gills
+18.12 flood without gills x=53.93 y=14.51 dy=0.00 checkpoint=54.0 deaths=0 swaps=0 traits=Clinger | PASS: modal open
+20.40 flood without gills x=61.88 y=14.51 dy=0.00 checkpoint=54.0 deaths=0 swaps=0 traits=Clinger | progress
+21.04 flood without gills x=54.00 y=14.79 dy=-0.59 checkpoint=54.0 deaths=1 swaps=0 traits=Clinger | PASS: natural hazard death restored correct checkpoint
+21.04 flood without gills x=54.00 y=14.79 dy=-0.59 checkpoint=54.0 deaths=1 swaps=0 traits=Clinger | PASS: saved body restored
+21.04 flood without gills x=54.00 y=14.79 dy=-0.59 checkpoint=54.0 deaths=1 swaps=0 traits=Clinger | PASS: visible trait roots match equipment
+21.04 flood without gills x=54.00 y=14.79 dy=-0.59 checkpoint=54.0 deaths=1 swaps=0 traits=Clinger | PASS: within interaction distance Gills
+21.06 flood without gills x=54.00 y=14.76 dy=-1.18 checkpoint=54.0 deaths=1 swaps=0 traits=Clinger | PASS: modal open
+21.06 flood without gills x=54.00 y=14.76 dy=-1.18 checkpoint=54.0 deaths=1 swaps=0 traits=Clinger | PASS: available regrowth button
+21.82 flood without gills x=54.00 y=14.75 dy=-0.59 checkpoint=54.0 deaths=1 swaps=0 traits=Clinger+Gills | PASS: equipped Gills; released 
+21.82 flood without gills x=54.00 y=14.75 dy=-0.59 checkpoint=54.0 deaths=1 swaps=0 traits=Clinger+Gills | PASS: visible trait roots match equipment
+24.08 sluice swim x=61.94 y=14.64 dy=6.77 checkpoint=54.0 deaths=1 swaps=0 traits=Clinger+Gills | material form Gills
+24.30 sluice swim x=62.93 y=15.83 dy=4.29 checkpoint=54.0 deaths=1 swaps=0 traits=Clinger+Gills | PASS: worn courier costume Tide
+24.30 sluice swim x=62.93 y=15.83 dy=4.29 checkpoint=54.0 deaths=1 swaps=0 traits=Clinger+Gills | PASS: renderable articulated mesh with packaged CourierInk material on Tide
+28.60 sluice swim x=82.17 y=18.47 dy=0.01 checkpoint=54.0 deaths=1 swaps=0 traits=Clinger+Gills | progress
+33.14 sluice swim x=102.48 y=18.40 dy=1.36 checkpoint=54.0 deaths=1 swaps=0 traits=Clinger+Gills | progress
+37.76 sluice swim x=123.26 y=17.93 dy=3.84 checkpoint=54.0 deaths=1 swaps=0 traits=Clinger+Gills | progress
+40.20 sluice swim x=134.13 y=18.35 dy=1.81 checkpoint=54.0 deaths=1 swaps=0 traits=Clinger+Gills | PASS: arrived at garden approach in Tide form
+40.20 sluice swim x=134.13 y=18.35 dy=1.81 checkpoint=54.0 deaths=1 swaps=0 traits=Clinger+Gills | pose sluice-swim-a sprite=Tide rotation=308.52 scale=(1.21, 1.79, 1.22) Limb=(0.110, 0.274, -0.425, 0.396) Cloth=(-0.623, -0.200, 0.131, 0.000) Step=(-0.172, -0.985, 0.000, 3.314)
+40.42 sluice swim x=135.11 y=18.45 dy=-0.67 checkpoint=54.0 deaths=1 swaps=0 traits=Clinger+Gills | pose sluice-swim-b sprite=Tide rotation=300.84 scale=(1.24, 1.75, 1.22) Limb=(0.235, 0.149, -0.045, 0.775) Cloth=(-0.760, -0.135, 0.160, 0.000) Step=(-0.968, 0.249, 0.000, 4.964)
+41.50 sluice first climb x=139.60 y=18.91 dy=4.50 checkpoint=54.0 deaths=1 swaps=0 traits=Clinger+Gills | pose sluice-climb-a sprite=Bark rotation=347.82 scale=(1.25, 1.74, 1.22) Limb=(0.418, 0.295, -0.333, 0.359) Cloth=(-0.567, -0.545, 0.132, 0.000) Step=(0.596, 0.803, 0.000, 0.638)
+41.78 sluice first climb x=139.60 y=20.17 dy=4.50 checkpoint=54.0 deaths=1 swaps=0 traits=Clinger+Gills | pose sluice-climb-b sprite=Bark rotation=346.31 scale=(1.22, 1.78, 1.22) Limb=(0.566, 0.201, -0.475, 0.212) Cloth=(0.033, -0.380, 0.030, 0.000) Step=(0.123, -0.992, 0.000, 3.018)
+43.64 sluice first climb x=144.51 y=22.51 dy=0.00 checkpoint=142.6 deaths=1 swaps=0 traits=Clinger+Gills | progress
+43.68 sluice first climb x=144.65 y=22.51 dy=0.00 checkpoint=142.6 deaths=1 swaps=0 traits=Clinger+Gills | PASS: climbed the west vine in Bark form and stood on the first deck
+43.68 sluice first climb x=144.65 y=22.51 dy=0.00 checkpoint=142.6 deaths=1 swaps=0 traits=Clinger+Gills | PASS: new checkpoint activated on the first deck
+43.78 sluice first climb x=145.01 y=22.51 dy=0.00 checkpoint=142.6 deaths=1 swaps=0 traits=Clinger+Gills | pose sluice-run-a sprite=Seed rotation=350.95 scale=(1.27, 1.71, 1.22) Limb=(-0.355, 0.355, 0.158, -0.158) Cloth=(-0.738, -0.009, 0.019, -0.050) Step=(-0.924, 0.382, 1.000, 5.105)
+43.92 sluice first climb x=145.50 y=22.51 dy=0.00 checkpoint=142.6 deaths=1 swaps=0 traits=Clinger+Gills | pose sluice-run-b sprite=Seed rotation=352.73 scale=(1.27, 1.70, 1.22) Limb=(0.185, -0.185, -0.135, 0.135) Cloth=(-0.751, -0.037, 0.036, -0.197) Step=(0.953, 0.303, 0.985, 1.263)
+44.84 sluice missed ledge x=147.20 y=17.62 dy=-16.55 checkpoint=142.6 deaths=1 swaps=0 traits=Clinger+Gills | PASS: missed first jump and recovered alive in the catch pool
+44.84 sluice missed ledge x=147.20 y=17.62 dy=-16.55 checkpoint=142.6 deaths=1 swaps=0 traits=Clinger+Gills | pose sluice-retry-pool sprite=Tide rotation=354.81 scale=(1.32, 1.64, 1.22) Limb=(0.172, -0.105, -0.511, 0.520) Cloth=(-0.147, 0.814, 0.029, -0.003) Step=(0.353, 0.935, 0.000, 0.361)
+45.26 sluice retry climb x=146.21 y=19.33 dy=4.50 checkpoint=142.6 deaths=1 swaps=0 traits=Clinger+Gills | pose sluice-return-vine sprite=Bark rotation=16.57 scale=(-1.21, 1.80, 1.22) Limb=(0.412, 0.324, -0.306, 0.364) Cloth=(-0.238, -0.304, 0.042, 0.000) Step=(-0.256, -0.967, 0.000, 3.400)
+46.36 sluice retry climb x=144.71 y=22.51 dy=0.00 checkpoint=142.6 deaths=1 swaps=0 traits=Clinger+Gills | PASS: climbed back onto the first deck after a missed jump
+46.80 sluice perch jump x=145.65 y=22.51 dy=0.00 checkpoint=142.6 deaths=1 swaps=0 traits=Clinger+Gills | PASS: dry middle jump takeoff
+46.92 sluice perch jump x=146.06 y=23.48 dy=8.56 checkpoint=142.6 deaths=1 swaps=0 traits=Clinger+Gills | pose sluice-middle-rise sprite=Seed rotation=349.68 scale=(1.24, 1.77, 1.22) Limb=(0.571, -0.293, -0.196, 0.503) Cloth=(-0.666, -0.243, 0.030, 0.061) Step=(0.995, -0.099, 0.409, 1.670)
+47.34 sluice perch jump x=147.57 y=24.35 dy=-3.80 checkpoint=142.6 deaths=1 swaps=0 traits=Clinger+Gills | pose sluice-middle-fall sprite=Seed rotation=357.30 scale=(1.27, 1.70, 1.22) Limb=(0.342, -0.191, -0.411, 0.638) Cloth=(-0.583, 0.156, 0.000, 0.019) Step=(0.291, -0.957, 0.001, 2.846)
+47.56 sluice perch jump x=148.36 y=22.95 dy=0.00 checkpoint=142.6 deaths=1 swaps=0 traits=Clinger+Gills | PASS: single dry jump landed on middle at x=148.36, apex=24.64
+47.56 sluice perch jump x=148.36 y=22.95 dy=0.00 checkpoint=142.6 deaths=1 swaps=0 traits=Clinger+Gills | pose sluice-middle-land sprite=Seed rotation=2.69 scale=(1.34, 1.60, 1.22) Limb=(0.101, -0.126, -0.517, 0.579) Cloth=(-0.620, 0.768, -0.027, 0.004) Step=(-0.315, -0.949, 0.000, 3.462)
+49.16 sluice second opening retry x=153.16 y=17.38 dy=-16.79 checkpoint=142.6 deaths=1 swaps=0 traits=Clinger+Gills | PASS: recovered in the far side of the catch pool
+52.16 sluice second opening retry x=144.70 y=22.50 dy=0.00 checkpoint=142.6 deaths=1 swaps=0 traits=Clinger+Gills | PASS: swam under the middle perch and climbed back from the second missed jump
+52.60 sluice second opening retry x=145.63 y=22.51 dy=0.00 checkpoint=142.6 deaths=1 swaps=0 traits=Clinger+Gills | PASS: dry middle-retry jump takeoff
+52.72 sluice second opening retry x=146.05 y=23.48 dy=8.56 checkpoint=142.6 deaths=1 swaps=0 traits=Clinger+Gills | pose sluice-middle-retry-rise sprite=Seed rotation=348.84 scale=(1.21, 1.81, 1.22) Limb=(0.297, -0.020, -0.048, 0.356) Cloth=(-0.779, -0.369, 0.035, -0.341) Step=(-0.465, 0.885, 0.409, 5.799)
+53.14 sluice second opening retry x=147.56 y=24.35 dy=-3.80 checkpoint=142.6 deaths=1 swaps=0 traits=Clinger+Gills | pose sluice-middle-retry-fall sprite=Seed rotation=357.29 scale=(1.28, 1.69, 1.22) Limb=(0.341, -0.190, -0.411, 0.637) Cloth=(-0.791, -0.078, 0.048, -0.032) Step=(0.638, 0.770, 0.001, 0.692)
+53.36 sluice second opening retry x=148.35 y=22.95 dy=0.00 checkpoint=142.6 deaths=1 swaps=0 traits=Clinger+Gills | PASS: single dry jump landed on middle-retry at x=148.35, apex=24.64
+53.36 sluice second opening retry x=148.35 y=22.95 dy=0.00 checkpoint=142.6 deaths=1 swaps=0 traits=Clinger+Gills | pose sluice-middle-retry-land sprite=Seed rotation=2.69 scale=(1.36, 1.56, 1.22) Limb=(0.101, -0.126, -0.517, 0.579) Cloth=(-0.706, 0.672, 0.016, -0.007) Step=(0.966, 0.260, 0.000, 1.308)
+54.26 sluice bank jump x=151.59 y=22.96 dy=0.00 checkpoint=142.6 deaths=1 swaps=0 traits=Clinger+Gills | PASS: dry east jump takeoff
+54.38 sluice bank jump x=152.01 y=23.93 dy=8.56 checkpoint=142.6 deaths=1 swaps=0 traits=Clinger+Gills | pose sluice-east-rise sprite=Seed rotation=348.81 scale=(1.23, 1.78, 1.22) Limb=(0.314, -0.037, -0.057, 0.365) Cloth=(-0.797, -0.369, 0.040, -0.364) Step=(-0.171, 0.985, 0.412, 6.111)
+54.80 sluice bank jump x=153.52 y=24.80 dy=-3.80 checkpoint=142.6 deaths=1 swaps=0 traits=Clinger+Gills | pose sluice-east-fall sprite=Seed rotation=357.29 scale=(1.27, 1.71, 1.22) Limb=(0.341, -0.190, -0.411, 0.637) Cloth=(-0.748, -0.029, 0.044, -0.029) Step=(0.844, 0.537, 0.001, 1.004)
+55.04 sluice bank jump x=154.38 y=23.25 dy=0.00 checkpoint=142.6 deaths=1 swaps=0 traits=Clinger+Gills | PASS: single dry jump landed on east at x=154.38, apex=25.09
+55.04 sluice bank jump x=154.38 y=23.25 dy=0.00 checkpoint=142.6 deaths=1 swaps=0 traits=Clinger+Gills | pose sluice-east-land sprite=Seed rotation=0.81 scale=(1.31, 1.65, 1.22) Limb=(0.185, -0.148, -0.481, 0.600) Cloth=(-0.655, 0.645, 0.007, -0.005) Step=(0.994, -0.105, 0.000, 1.676)
+56.86 sluice exit x=161.07 y=16.04 dy=6.77 checkpoint=142.6 deaths=1 swaps=0 traits=Clinger+Gills | PASS: returned to Tide form beyond the east bank
+57.92 swim x=165.83 y=17.23 dy=-4.73 checkpoint=142.6 deaths=1 swaps=0 traits=Clinger+Gills | progress
+62.54 swim x=186.51 y=17.62 dy=-4.28 checkpoint=142.6 deaths=1 swaps=0 traits=Clinger+Gills | progress
+67.16 swim x=207.18 y=17.78 dy=-3.83 checkpoint=142.6 deaths=1 swaps=0 traits=Clinger+Gills | progress
+71.78 swim x=227.85 y=17.94 dy=-3.43 checkpoint=142.6 deaths=1 swaps=0 traits=Clinger+Gills | progress
+76.40 swim x=248.56 y=18.28 dy=-2.35 checkpoint=142.6 deaths=1 swaps=0 traits=Clinger+Gills | progress
+81.86 swim x=268.58 y=14.51 dy=0.00 checkpoint=263.0 deaths=1 swaps=0 traits=Clinger+Gills | progress
+83.32 swim x=273.84 y=14.51 dy=0.00 checkpoint=263.0 deaths=1 swaps=0 traits=Clinger+Gills | PASS: completed entire flooded region
+83.32 thorns before shell x=273.84 y=14.51 dy=0.00 checkpoint=263.0 deaths=1 swaps=0 traits=Clinger+Gills | PASS: within interaction distance Shell
+83.34 thorns before shell x=273.89 y=14.51 dy=0.00 checkpoint=274.0 deaths=1 swaps=0 traits=Clinger+Gills | PASS: modal open
+87.74 thorns before shell x=289.47 y=14.51 dy=0.00 checkpoint=274.0 deaths=1 swaps=0 traits=Clinger+Gills | progress
+88.44 thorns before shell x=274.00 y=14.79 dy=-0.59 checkpoint=274.0 deaths=2 swaps=0 traits=Clinger+Gills | PASS: natural hazard death restored correct checkpoint
+88.44 thorns before shell x=274.00 y=14.79 dy=-0.59 checkpoint=274.0 deaths=2 swaps=0 traits=Clinger+Gills | PASS: saved body restored
+88.44 thorns before shell x=274.00 y=14.79 dy=-0.59 checkpoint=274.0 deaths=2 swaps=0 traits=Clinger+Gills | PASS: visible trait roots match equipment
+88.44 thorns before shell x=274.00 y=14.79 dy=-0.59 checkpoint=274.0 deaths=2 swaps=0 traits=Clinger+Gills | PASS: within interaction distance Shell
+88.46 thorns before shell x=274.00 y=14.76 dy=-1.18 checkpoint=274.0 deaths=2 swaps=0 traits=Clinger+Gills | PASS: modal open
+88.46 thorns before shell x=274.00 y=14.76 dy=-1.18 checkpoint=274.0 deaths=2 swaps=0 traits=Clinger+Gills | PASS: available regrowth button
+89.22 thorns before shell x=274.00 y=14.75 dy=-0.59 checkpoint=274.0 deaths=2 swaps=1 traits=Clinger+Shell | PASS: equipped Shell; released Gills
+89.22 thorns before shell x=274.00 y=14.75 dy=-0.59 checkpoint=274.0 deaths=2 swaps=1 traits=Clinger+Shell | PASS: visible trait roots match equipment
+89.22 thorns before shell x=274.00 y=14.75 dy=-0.59 checkpoint=274.0 deaths=2 swaps=1 traits=Clinger+Shell | PASS: first sacrifice
+94.04 thorns protected x=291.19 y=14.51 dy=0.00 checkpoint=274.0 deaths=2 swaps=1 traits=Clinger+Shell | material form Shell
+94.26 thorns protected x=292.14 y=14.51 dy=0.00 checkpoint=274.0 deaths=2 swaps=1 traits=Clinger+Shell | PASS: worn courier costume Amber
+94.26 thorns protected x=292.14 y=14.51 dy=0.00 checkpoint=274.0 deaths=2 swaps=1 traits=Clinger+Shell | PASS: renderable articulated mesh with packaged CourierInk material on Amber
+99.08 thorns protected x=311.03 y=14.51 dy=0.00 checkpoint=274.0 deaths=2 swaps=1 traits=Clinger+Shell | progress
+104.54 thorns protected x=332.58 y=15.32 dy=4.50 checkpoint=274.0 deaths=2 swaps=1 traits=Clinger+Shell | progress
+107.42 thorns protected x=338.84 y=20.51 dy=0.00 checkpoint=274.0 deaths=2 swaps=1 traits=Clinger+Shell | PASS: first optional canopy perch
+109.38 thorns protected x=345.88 y=21.51 dy=0.00 checkpoint=274.0 deaths=2 swaps=1 traits=Clinger+Shell | PASS: second optional canopy perch
+111.08 thorns protected x=351.98 y=21.01 dy=0.00 checkpoint=274.0 deaths=2 swaps=1 traits=Clinger+Shell | PASS: third optional canopy perch
+111.26 thorns protected x=352.61 y=21.01 dy=0.00 checkpoint=274.0 deaths=2 swaps=1 traits=Clinger+Shell | progress
+116.72 thorns protected x=373.65 y=14.51 dy=0.00 checkpoint=374.0 deaths=2 swaps=1 traits=Clinger+Shell | progress
+122.18 thorns protected x=395.33 y=14.51 dy=0.00 checkpoint=374.0 deaths=2 swaps=1 traits=Clinger+Shell | progress
+127.64 thorns protected x=417.00 y=14.51 dy=0.00 checkpoint=374.0 deaths=2 swaps=1 traits=Clinger+Shell | progress
+133.06 thorns protected x=437.60 y=14.51 dy=0.00 checkpoint=374.0 deaths=2 swaps=1 traits=Clinger+Shell | progress
+138.06 thorns protected x=458.20 y=14.51 dy=0.00 checkpoint=374.0 deaths=2 swaps=1 traits=Clinger+Shell | progress
+143.48 thorns protected x=478.57 y=14.51 dy=0.00 checkpoint=471.0 deaths=2 swaps=1 traits=Clinger+Shell | progress
+143.90 thorns protected x=480.09 y=14.51 dy=0.00 checkpoint=471.0 deaths=2 swaps=1 traits=Clinger+Shell | PASS: crossed all protected thorns
+143.90 thorns protected x=480.09 y=14.51 dy=0.00 checkpoint=471.0 deaths=2 swaps=1 traits=Clinger+Shell | PASS: within interaction distance Glide
+143.92 thorns protected x=480.14 y=14.51 dy=0.00 checkpoint=480.0 deaths=2 swaps=1 traits=Clinger+Shell | PASS: modal open
+143.92 thorns protected x=480.14 y=14.51 dy=0.00 checkpoint=480.0 deaths=2 swaps=1 traits=Clinger+Shell | PASS: available regrowth button
+144.68 thorns protected x=480.14 y=14.51 dy=0.00 checkpoint=480.0 deaths=2 swaps=2 traits=Clinger+Glide | PASS: equipped Glide; released Shell
+144.68 thorns protected x=480.14 y=14.51 dy=0.00 checkpoint=480.0 deaths=2 swaps=2 traits=Clinger+Glide | PASS: visible trait roots match equipment
+144.68 thorns protected x=480.14 y=14.51 dy=0.00 checkpoint=480.0 deaths=2 swaps=2 traits=Clinger+Glide | PASS: second sacrifice
+147.64 gap intentional fall x=490.76 y=14.51 dy=0.00 checkpoint=480.0 deaths=2 swaps=2 traits=Clinger+Glide | material form Glide
+147.86 gap intentional fall x=491.67 y=14.51 dy=0.00 checkpoint=480.0 deaths=2 swaps=2 traits=Clinger+Glide | PASS: worn courier costume Wind
+147.86 gap intentional fall x=491.67 y=14.51 dy=0.00 checkpoint=480.0 deaths=2 swaps=2 traits=Clinger+Glide | PASS: renderable articulated mesh with packaged CourierInk material on Wind
+149.74 gap intentional fall x=499.45 y=11.06 dy=-3.40 checkpoint=480.0 deaths=2 swaps=2 traits=Clinger+Glide | progress
+155.16 gap intentional fall x=480.00 y=14.79 dy=-0.59 checkpoint=480.0 deaths=3 swaps=2 traits=Clinger+Glide | PASS: natural hazard death restored correct checkpoint
+155.16 gap intentional fall x=480.00 y=14.79 dy=-0.59 checkpoint=480.0 deaths=3 swaps=2 traits=Clinger+Glide | PASS: saved body restored
+155.16 gap intentional fall x=480.00 y=14.79 dy=-0.59 checkpoint=480.0 deaths=3 swaps=2 traits=Clinger+Glide | PASS: visible trait roots match equipment
+159.14 final glide x=494.74 y=14.51 dy=0.00 checkpoint=480.0 deaths=3 swaps=2 traits=Clinger+Glide | PASS: running takeoff on ledge
+161.64 final glide x=505.07 y=13.12 dy=-1.70 checkpoint=480.0 deaths=3 swaps=2 traits=Clinger+Glide | pose Glide-flight sprite=Wind rotation=330.97 scale=(1.26, 1.71, 1.22) Limb=(0.176, -0.108, -0.767, 0.715) Cloth=(-1.222, 0.108, 0.089, 0.000) Step=(-0.978, 0.210, 0.000, 4.924)
+165.14 final glide x=519.56 y=7.17 dy=-1.70 checkpoint=480.0 deaths=3 swaps=2 traits=Clinger+Glide | PASS: jumped at x=494.74, apex=16.64, crossed gap under own power, descent range -1.70..-0.27
+165.16 ending x=519.64 y=7.13 dy=-1.70 checkpoint=480.0 deaths=3 swaps=2 traits=Clinger+Glide | progress
+172.64 ending x=529.10 y=0.50 dy=0.00 checkpoint=522.0 deaths=3 swaps=2 traits=Clinger+Glide | PASS: ending panel and all meadow plants
+172.64 ending x=529.10 y=0.50 dy=0.00 checkpoint=522.0 deaths=3 swaps=2 traits=Clinger+Glide | PASS: all four contact forms observed during route
+172.64 ending x=529.10 y=0.50 dy=0.00 checkpoint=522.0 deaths=3 swaps=2 traits=Clinger+Glide | PASS: base appearance returns on neutral meadow ground
+172.68 restart x=2.00 y=0.66 dy=-1.18 checkpoint=2.0 deaths=0 swaps=0 traits= | PASS: restart from ending returns to fresh playable body at spawn
+172.68 restart x=2.00 y=0.66 dy=-1.18 checkpoint=2.0 deaths=0 swaps=0 traits= | PASS: visible trait roots match equipment
+172.68 restart x=2.00 y=0.66 dy=-1.18 checkpoint=2.0 deaths=0 swaps=0 traits= | SUCCESS

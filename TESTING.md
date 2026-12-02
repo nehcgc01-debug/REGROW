@@ -1,4 +1,32 @@
-# Windows playtest — 2 December 2026
+# Willow Weir · Windows v0.3.0
+
+Tested on Windows with Unity 6000.3.13f1 and an NVIDIA GeForce RTX 3070 Ti Laptop GPU.
+
+## Water crossing
+
+The release ZIP was extracted into a fresh directory and the player was driven with keyboard and mouse. The run grew Clinger and Gills, climbed the weir, walked off the west platform into the catch pool, returned via the vine, landed both dry jumps and swam downstream. [Window capture at the first jump](Docs/willow-weir.jpg)
+
+In the separate Windows route tests, one run deliberately missed the second jump as well. The pool remained connected under the middle platform, so the player could swim back to the west vine with both abilities intact. On the successful crossing the player landed on the middle perch at x=148.36 and the east bank at x=154.40. The test observed the Gills form again at x=161.00. [Continuous water crossing](Docs/willow-weir.webp)
+
+## Abilities, returns and the ending
+
+In the same keyboard-and-mouse run of the extracted release, the player released Clinger for Shell and then Gills for Glide. The failed final crossing returned the player to the seed with Shell and Glide. The retry crossed the gap with a running jump and held Space. The meadow ending recorded two sacrifices and one return. Clicking Restart restored the opening and zero equipped traits. The final player log recorded no game exceptions. [Six release-window captures](Docs/v03-windows.jpg)
+
+Each instrumented run used the normal movement inputs, colliders, ability-choice buttons and camera. The driver played from spawn, reached the meadow, and restarted with empty slots and reset counters. It triggered water, thorn and final-gap deaths through contact or falling. The saved abilities were restored at x=54, x=274 and x=480. The final running jump took off at x=494.74 and passed the far lip at x=519.56, y=7.17.
+
+| Windows graphics | Thorn route | Released at final seed | Result |
+| --- | --- | --- | --- |
+| Direct3D 11 | Ground | Gills | [Ending and restart](Docs/playtest/v03/ground-keep-shell.txt) |
+| Direct3D 11 | Ground | Shell | [Ending and restart](Docs/playtest/v03/ground-release-shell.txt) |
+| Direct3D 11 | Canopy | Clinger | [Ending and restart](Docs/playtest/v03/canopy-keep-shell.txt) |
+| Direct3D 11 | Canopy | Shell | [Ending and restart](Docs/playtest/v03/canopy-release-shell.txt) |
+| Direct3D 12 | Ground | Gills | [Ending and restart](Docs/playtest/v03/d3d12-ground.txt) |
+
+The five runs passed 334 assertions in total. Each worn material form bound the intended costume texture and shader to the 1,353-vertex character mesh. Actual render captures show the kick, vine reach, running stride, tucked jump and open wings. Independent Unity Editor smoke tests passed 563 checks. The Windows release build reported zero build errors and zero build warnings.
+
+![Character poses captured from a running Windows player](Docs/courier-motion.png)
+
+## Earlier Windows playtest · v0.1.0 and v0.2.0
 
 Unity 6000.3.13f1, Windows x64. The original project was read only. Verification covered the public v0.1.0 player, the v0.2.0 release build, and dedicated Windows QA players for repeatable comparisons.
 

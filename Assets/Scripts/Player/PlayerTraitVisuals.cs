@@ -17,14 +17,9 @@ namespace Regrow
         Rigidbody2D physicsBody;
         SpriteRenderer[] retiredRenderers;
         readonly Transform[] ownedRoots = new Transform[4];
-        Transform shadow, moteRoot;
-        SpriteRenderer courier;
-        readonly Sprite[] costumes = new Sprite[5];
-        Material walkMaterial;
-        MaterialPropertyBlock pose;
-        static readonly int StepPose = Shader.PropertyToID("_StepPose");
-        int shownCostume = -1;
-        float stride, strideWeight;
+        Transform moteRoot;
+        SpriteRenderer shadow;
+        CourierRig courierRig;
         SpriteRenderer glow;
         readonly Transform[] tendrils = new Transform[6];
         readonly Transform[] frills = new Transform[2];
@@ -79,7 +74,7 @@ namespace Regrow
         {
             if (traits) traits.Changed -= Refresh;
             if (moteRoot) Destroy(moteRoot.gameObject);
-            if (walkMaterial) Destroy(walkMaterial);
+            courierRig?.Dispose();
         }
 
         void BuildPresentation()
@@ -107,27 +102,13 @@ namespace Regrow
             var skin = Child(body, "Creature presentation");
             Draw(skin, "Spirit aura", CreatureVisualArt.Part.Mote,
                 new Vector2(0,.02f),new Vector2(1.14f,1.12f),new Color(.64f,.91f,.80f,.11f),5);
-            // Every portrait has the same boot line and proportions, allowing contact changes mid-jump.
-            string[] costumeNames = { "Seed", "Bark", "Tide", "Amber", "Wind" };
-            for (int i = 0; i < costumes.Length; i++)
-                costumes[i] = Resources.Load<Sprite>("Warden/" + costumeNames[i]);
-            courier = Child(skin, "Seed courier").gameObject.AddComponent<SpriteRenderer>();
-            courier.sortingOrder = 12;
-            var walkShader = Resources.Load<Shader>("Warden/CourierWalk");
-            if (walkShader)
-            {
-                walkMaterial = new Material(walkShader);
-                courier.sharedMaterial = walkMaterial;
-                pose = new MaterialPropertyBlock();
-            }
+            courierRig = new CourierRig(Child(skin, "Seed courier"));
             ShowCostume(null);
             glow = Draw(skin, "Seed lantern", CreatureVisualArt.Part.Mote,
                 new Vector2(.02f,.19f), new Vector2(.35f,.35f),
                 new Color(1,.94f,.68f,.3f), 13);
-            shadow = Draw(skin, "Foot shade", CreatureVisualArt.Part.Oval,
-                new Vector2(0,-.482f), new Vector2(.62f,.07f),
-                new Color(.03f,.14f,.17f,.28f), 6).transform;
-
+            shadow = Draw(transform, "Foot shade", CreatureVisualArt.Part.Mote,
+                Vector2.zero, Vector2.one, new Color(.03f,.09f,.11f,.8f), 6);
             for (int s=0;s<2;s++)
             {
                 int side=s==0?-1:1;
@@ -243,9 +224,11 @@ namespace Regrow
             Pulse=squash=squashVelocity=0;
             body.localScale=bodyScale;body.localPosition=bodyPosition;body.localRotation=bodyRotation;
             lastVelocity=Vector2.zero;lastPosition=transform.position;lastGrounded=player.Grounded;
-            glideOpen = stride = strideWeight = 0;
+            glideOpen = 0;
+            courierRig.Reset();
             ShowCostume(player.ActiveForm);
-            AnimateCourier(Vector2.zero, 0);
+            courierRig.Animate(player, Vector2.zero, facing, 0, 0);
+            PlaceShadow();
             Refresh();
             ClearMotes();
         }
@@ -300,6 +283,9 @@ namespace Regrow
                 if(transformAge>.92f || (!applied && transformAge>1.2f))
                 {transforming=false;Refresh();}
             }
+            float spread = WindSpread(velocity);
+            ShowCostume(player.ActiveForm);
+            courierRig.Animate(player, velocity, facing, dt, spread);
             float flatten=squash+regrow+Pulse*.12f;
             var shape=new Vector3(1+breathing+run-air+flatten,
                 1-breathing-run+air-flatten*.8f,1);
@@ -307,20 +293,19 @@ namespace Regrow
             body.localScale=Vector3.Lerp(body.localScale,Vector3.Scale(bodyScale,shape),blend);
             float footOffset=grounded?(shape.y-1)*.46f*bodyScale.y:0;
             float bob=grounded?Mathf.Sin(Time.time*2.1f)*.009f:0;
-            body.localPosition=bodyPosition+Vector3.up*(bob+footOffset);
-            body.localRotation=bodyRotation*Quaternion.Euler(0,0,-travel*(player.Locked?.6f:3.2f));
-            AnimateCourier(velocity, dt);
-            shadow.gameObject.SetActive(grounded);
+            body.localPosition=bodyPosition+Vector3.up*(bob+footOffset+courierRig.Lift);
+            body.localRotation=bodyRotation*Quaternion.Euler(0,0,courierRig.Tilt);
+            PlaceShadow();
             Color light=new Color(.85f,1,.65f,.32f+regrow*2+Pulse);
             glow.color=light;
             glow.transform.localScale=new Vector3(.29f,.31f,1)*(1+regrow*2);
             Pulse=Mathf.MoveTowards(Pulse,0,dt*.7f);
-            AnimateTraits(velocity,dt);
+            AnimateTraits(spread,dt);
             AnimateMotes(dt);
             lastGrounded=grounded;lastVelocity=velocity;lastPosition=transform.position;
         }
 
-        void AnimateTraits(Vector2 velocity,float dt)
+        void AnimateTraits(float spread,float dt)
         {
             for(int i=0;i<tendrils.Length;i++)if(tendrils[i])
             {
@@ -335,10 +320,7 @@ namespace Regrow
                 frills[i].localScale=new Vector3(side*.46f,.48f*(1+wave*.045f),1);
                 frills[i].localRotation=Quaternion.Euler(0,0,side*(5+wave*(player.InWater?5:2)));
             }
-            bool holding=player.TestInput?player.TestHold:Input.GetKey(KeyCode.Space);
-            bool gliding=!player.Locked && !player.Grounded && velocity.y<-.01f &&
-                traits.HasTrait(TraitType.Glide) && holding;
-            glideOpen=Mathf.Lerp(glideOpen,gliding?1:0,1-Mathf.Exp(-dt*10));
+            glideOpen=Mathf.Lerp(glideOpen,spread,1-Mathf.Exp(-dt*10));
             for(int i=0;i<membranes.Length;i++)if(membranes[i])
             {
                 int side=i==0?-1:1;
@@ -348,39 +330,39 @@ namespace Regrow
             }
         }
 
+        float WindSpread(Vector2 velocity)
+        {
+            if (player.Locked || player.Grounded || velocity.y >= 0 || player.ActiveForm != TraitType.Glide)
+                return 0;
+            bool holding = player.TestInput ? player.TestHold : Input.GetKey(KeyCode.Space);
+            return holding ? 1 : .48f;
+        }
+
         void ShowCostume(TraitType? form)
         {
-            int index = form.HasValue ? (int)form.Value + 1 : 0;
-            if (index == shownCostume) return;
-            var sprite = costumes[index];
-            if (!sprite) throw new System.InvalidOperationException("Missing REGROW courier costume " + index);
-            shownCostume = index;
-            courier.sprite = sprite;
-            const float height = 1.48f;
-            courier.transform.localScale = Vector3.one * (height / sprite.bounds.size.y);
-            courier.transform.localPosition = new Vector3(0, -.49f + height / 2f, 0);
-            if (ready && form.HasValue)
+            if (courierRig.SetCostume(form) && ready && form.HasValue)
             {
                 Pulse = .18f;
-                Emit(6, TraitColor((int)form.Value), .9f);
+                Emit(6,TraitColor((int)form.Value),.9f);
             }
         }
 
-        void AnimateCourier(Vector2 velocity, float dt)
+        void PlaceShadow()
         {
-            ShowCostume(player.ActiveForm);
-            courier.flipX = facing < 0;
-            float groundSpeed = player.Grounded && !player.Locked ? Mathf.Abs(velocity.x) : 0;
-            float amount = Mathf.Clamp01(groundSpeed / Mathf.Max(1, player.speed));
-            strideWeight = Mathf.MoveTowards(strideWeight, amount, dt * 12);
-            stride += groundSpeed * dt * 7.5f;
-            if (pose != null)
-            {
-                pose.SetVector(StepPose, new Vector4(Mathf.Sin(stride), Mathf.Cos(stride), strideWeight, 0));
-                courier.SetPropertyBlock(pose);
-            }
+            // Project the shadow onto the same ground layer used by the controller.
+            // The interpolation of the visible player also drives the shadow's X.
+            RaycastHit2D hit = Physics2D.Raycast(transform.position, Vector2.down, 3.25f, 1 << 6);
+            shadow.enabled = hit.collider != null;
+            if (!shadow.enabled) return;
+            float proximity = 1 - Mathf.InverseLerp(.50f, 3.25f, hit.distance);
+            float width = Mathf.Lerp(.54f, 1.05f, proximity);
+            var bounds = hit.collider.bounds;
+            float left = Mathf.Max(hit.point.x - width * .5f, bounds.min.x);
+            float right = Mathf.Min(hit.point.x + width * .5f, bounds.max.x);
+            shadow.transform.position = new Vector3((left + right) * .5f, hit.point.y + .012f, transform.position.z);
+            shadow.transform.localScale = new Vector3(right - left, .12f + .04f * proximity, 1);
+            shadow.color = new Color(.025f, .075f, .095f, proximity * .78f);
         }
-
         void SetTrait(int index,float scale,float alpha)
         {
             if(index<0 || index>=4 || !ownedRoots[index])return;

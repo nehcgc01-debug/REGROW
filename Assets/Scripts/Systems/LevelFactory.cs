@@ -145,18 +145,131 @@ namespace Regrow {
   }
   static void RegionTwo(){
    Backdrop(62,286,new Color(.025f,.10f,.16f));Ground(62,232,8);Ground(232,239,10);Ground(239,246,12);Ground(246,286,14);
-   var water=Box("Deep water",new Vector2(156,13),new Vector2(188,10),8,true);water.AddComponent<WaterZone>();Art("Flood",new Vector2(156,13),new Vector2(188,10),new Color(.13f,.53f,.60f,.34f),StorybookArt.Get(StorybookArt.Shape.Gradient),4);Art("Surface",new Vector2(156,18),new Vector2(188,.08f),new Color(.45f,.87f,.79f,.65f),order:5);
+   TideChannel(62,140);
+   TideChannel(145.8f,153.75f);
+   TideChannel(158.25f,250);
    for(float x=68;x<230;x+=14){Plant(new Vector2(x,8),Random.Range(2,4),new Color(.14f,.52f,.53f));for(int j=0;j<4;j++)atmosphere.Register(Art("Rising bubbles",new Vector2(x+j*.7f,10+j*1.2f),Vector2.one*.18f,new Color(.67f,.95f,.93f,.48f),StorybookArt.Get(StorybookArt.Shape.Bubble),5),true);}
    for(float x=86;x<223;x+=23){Ground(x,x+3,9.4f);Ground(x+3,x+6,10.8f);}
+   WillowWeir();
    Check(164,8.7f);
    Check(263,14.7f);Node(274,14.7f,2,"Shell opens the thorn path. Either old adaptation can be released.\nKeep Clinger if you want to explore the high vine trail.");
    for(float x=72;x<245;x+=13){
+    if(x>=140 && x<=158.25f)continue;
     Art("Floating leaf",new Vector2(x,18.03f),new Vector2(1.05f,.20f),new Color(.36f,.70f,.58f),Leaf,6);
     Art("Underwater light",new Vector2(x,9.2f),Vector2.one*3,new Color(.28f,.90f,.84f,.17f),CreatureVisualArt.Get(CreatureVisualArt.Part.Mote),3);
    }
    Sign("Tidewater",new Vector2(64,19.2f),.26f,teal);
    Sign("Tap Space to swim",new Vector2(83,12.1f),.21f);
    Sign("Swim up the steps",new Vector2(230,12),.21f);
+  }
+  static void TideChannel(float from,float to){
+   float width=to-from;
+   Vector2 center=new Vector2((from+to)*.5f,13);
+   var water=Box("Deep water",center,new Vector2(width,10),8,true);
+   water.AddComponent<WaterZone>();
+   Art("Flood",center,new Vector2(width,10),new Color(.13f,.53f,.60f,.34f),StorybookArt.Get(StorybookArt.Shape.Gradient),4);
+   Art("Surface",new Vector2(center.x,18),new Vector2(width,.08f),new Color(.45f,.87f,.79f,.65f),order:5);
+  }
+  static void WillowWeir(){
+   // The two end trunks meet the riverbed. The middle perch leaves a single
+   // connected catch pool, so either missed jump leads back to the same vine.
+   var bark=WillowBark();
+   WeirPerch(140,145.8f,22,8,bark);
+   WeirPerch(147.65f,151.85f,22.45f,21.82f,StorybookArt.Get(StorybookArt.Shape.Gradient));
+   WeirPerch(153.75f,158.25f,22.75f,8,bark);
+   WeirVine(140,-1,13,22);
+   WeirVine(145.8f,1,13,22);
+   JumpSeeds(146.725f,22);
+   JumpSeeds(152.8f,22.45f);
+   Check(142.6f,22.7f);
+   Sign("Swim up to the vine",new Vector2(136.1f,13.25f),.21f);
+   Sign("Willow Weir",new Vector2(142.6f,24.2f),.24f,gold);
+   Sign("Retry vine  <",new Vector2(149.15f,16.5f),.19f);
+
+   // Stagger silhouettes and isolate the gold landing edges against the mist.
+   var rootSprite=CreatureVisualArt.Get(CreatureVisualArt.Part.Root);
+   var glowSprite=CreatureVisualArt.Get(CreatureVisualArt.Part.Mote);
+   for(int i=0;i<4;i++){
+    var arch=Art("Distant willow",new Vector2(136+i*7.7f,19.8f),new Vector2(6.8f,14),new Color(.19f,.38f,.37f,.74f),rootSprite,-12);
+    arch.transform.rotation=Quaternion.Euler(0,0,(i%2==0?1:-1)*25f);
+   }
+   Art("Water reflected light",new Vector2(149.7f,19),new Vector2(11,8),new Color(.42f,.93f,.86f,.23f),glowSprite,-8);
+   for(int i=0;i<3;i++){
+    var rootTip=Art("Hanging willow roots",new Vector2(148.2f+i*1.25f,21.45f),new Vector2(.42f,.97f),new Color(.31f,.47f,.35f),rootSprite,2);
+    rootTip.transform.rotation=Quaternion.Euler(0,0,12-i*12);
+   }
+   for(int i=0;i<3;i++){
+    var pos=new Vector2(159.1f+i*.45f,18.15f+i*.13f);
+    Art("Dive ripples",pos,new Vector2(.65f,.09f),new Color(.74f,1,.93f,.79f),Leaf,6);
+   }
+  }
+  static Sprite willowBark;
+  static Sprite WillowBark(){
+   if(willowBark)return willowBark;
+   const int width=144,height=288;
+   var pixels=new Color32[width*height];
+   var shadow=new Color(.18f,.16f,.21f);
+   var wood=new Color(.44f,.29f,.25f);
+   var amber=new Color(.65f,.45f,.32f);
+   for(int y=0;y<height;y++){
+    float v=(y+.5f)/height;
+    for(int x=0;x<width;x++){
+     float u=(x+.5f)/width;
+     // Grain bends around a knot near the crown, where the camera sees the bark up close.
+     float dx=(u-.37f)/.116f,dy=(v-.865f)/.058f;
+     float knot=Mathf.Sqrt(dx*dx+dy*dy);
+     float curve=u*10.5f+Mathf.Sin(v*17+u*8)*.18f+Mathf.Sin(v*9-u*13)*.23f;
+     curve+=dx*.85f*Mathf.Exp(-.47f*knot*knot);
+     float band=Mathf.Sin(curve*Mathf.PI*2f);
+     float groove=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.71f,.97f,band));
+     float flank=Mathf.Pow(Mathf.Clamp01(1-Mathf.Abs(u-.40f)*1.55f),.70f);
+     float light=flank*(.25f+.75f*v);
+     Color shade=Color.Lerp(shadow,wood,.17f+light*.80f);
+     shade=Color.Lerp(shade,amber,light*Mathf.Clamp01(-band)*.45f);
+     shade=Color.Lerp(shade,shadow,groove*.75f);
+     if(knot<1.55f){
+      float ring=.5f+.5f*Mathf.Cos(knot*13f);
+      Color knotColor=Color.Lerp(shadow,amber,.13f+ring*.54f);
+      shade=Color.Lerp(shade,knotColor,1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.7f,1.55f,knot)));
+     }
+     pixels[y*width+x]=shade;
+    }
+   }
+   var texture=new Texture2D(width,height,TextureFormat.RGBA32,false){name="Willow bark",filterMode=FilterMode.Bilinear,wrapMode=TextureWrapMode.Clamp,hideFlags=HideFlags.DontSave};
+   texture.SetPixels32(pixels);
+   texture.Apply(false,true);
+   willowBark=Sprite.Create(texture,new Rect(0,0,width,height),Vector2.one*.5f,width);
+   willowBark.name="Willow bark";
+   return willowBark;
+  }
+  static void WeirPerch(float from,float to,float top,float bottom,Sprite face){
+   float width=to-from;
+   float height=top-bottom;
+   Vector2 center=new Vector2((from+to)*.5f,(top+bottom)*.5f);
+   var trunk=Box("Willow crossing",center,new Vector2(width,height),6);
+   var gradient=StorybookArt.Get(StorybookArt.Shape.Gradient);
+   var panel=Art("Deep bark",center,new Vector2(width/face.bounds.size.x,height/face.bounds.size.y),
+    height>1?Color.white:new Color(.44f,.30f,.24f),face,4,trunk.transform);
+   panel.GetComponent<SpriteRenderer>().flipX=from>150;
+   Art("Ochre cut edge",new Vector2(center.x,top-.18f),new Vector2(width,.31f),new Color(.78f,.57f,.36f),gradient,6,trunk.transform);
+   Art("Willow moss",new Vector2(center.x,top-.035f),new Vector2(width,.09f),new Color(.89f,.94f,.64f),order:7,parent:trunk.transform);
+   for(float x=from+.40f;x<to-.25f;x+=.79f){
+    float droop=.16f+.12f*Mathf.Sin(x*5);
+    Art("Willow lichen",new Vector2(x,top-.11f),new Vector2(.76f,droop+.08f),new Color(.52f,.68f,.42f),Leaf,7,trunk.transform);
+    var fern=Art("Fern tip",new Vector2(x+.12f,top+.04f),new Vector2(.23f,.08f),new Color(.80f,.86f,.54f),Leaf,7,trunk.transform);
+    fern.transform.rotation=Quaternion.Euler(0,0,38);
+   }
+  }
+  static void WeirVine(float face,int side,float bottom,float top){
+   float height=top-bottom;
+   Vector2 center=new Vector2(face+side*.11f,(top+bottom)*.5f);
+   var vine=Box("Willow climbing vine",center,new Vector2(.26f,height),7,true);
+   vine.AddComponent<ClimbableSurface>();
+   Art("Vine stem",center,new Vector2(.12f,height),new Color(.28f,.73f,.52f),order:6,parent:vine.transform);
+   for(float y=bottom+.18f;y<top;y+=.72f){
+    var leaf=Art("Climbing leaves",new Vector2(face+side*.18f,y),new Vector2(.53f,.22f),mint,Leaf,7,vine.transform);
+    leaf.transform.rotation=Quaternion.Euler(0,0,side*32);
+   }
   }
   static void RegionThree(GameManager gm){
    Backdrop(286,495,new Color(.14f,.10f,.12f));Backdrop(495,555,new Color(.10f,.19f,.16f));Ground(286,495,14);

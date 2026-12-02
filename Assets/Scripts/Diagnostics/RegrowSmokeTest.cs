@@ -43,6 +43,29 @@ namespace Regrow {
    traits.Restore(new TraitDefinition[0]);yield return null;CheckVisualState("Fresh body");
    Check(capsule.size==colliderSize&&p.transform.localScale==physicsScale,"Visual enlargement leaves collider and physics scale unchanged");
   }
+  IEnumerator CheckWillowWeir(TraitDefinition[] defs){
+   traits.Restore(new[]{defs[0],defs[1]});
+   p.Teleport(new Vector2(139.6f,14));
+   p.TestMove=1;
+   float deadline=Time.time+4;
+   while(gm.CheckpointPosition.x<141 && Time.time<deadline)yield return null;
+   p.TestMove=0;
+   Check(Vector2.Distance(gm.CheckpointPosition,new Vector2(142.6f,22.7f))<.1f,"Climbing the willow reaches its dry checkpoint");
+   p.Teleport(new Vector2(149.7f,23.1f));
+   yield return new WaitForSeconds(.25f);
+   Check(p.Grounded&&!p.InWater&&!p.ActiveForm.HasValue,"Center willow perch supports a dry jump");
+   p.Teleport(new Vector2(149,17.6f));
+   int deaths=gm.Deaths;
+   Check(p.ActiveForm==TraitType.Gills,"Missed jump returns to swim form in the catch pool");
+   p.TestMove=-1;
+   deadline=Time.time+4;
+   while((p.Body.position.x>145.4f || p.Body.position.y<22.45f) && Time.time<deadline)yield return null;
+   p.TestMove=0;
+   Check(p.Body.position.x<=145.4f && p.Body.position.y>=22.45f && gm.Deaths==deaths,"Pool return vine climbs back onto the first bank without a death");
+   p.Teleport(new Vector2(159,17));
+   Check(p.ActiveForm==TraitType.Gills,"Diving off the last bank restores swim form");
+   traits.Restore(new TraitDefinition[0]);
+  }
   IEnumerator CheckCanopy(TraitDefinition[] defs){
    traits.Restore(new[]{defs[0],defs[2]});p.Teleport(new Vector2(332.8f,14.7f));p.TestMove=0;p.TestHold=true;
    yield return new WaitForSeconds(1.35f);Check(p.transform.position.y>20,"Clinger reaches optional canopy height");
@@ -59,6 +82,7 @@ namespace Regrow {
    traits.Restore(new TraitDefinition[0]);p.Teleport(new Vector2(2,.6f));yield return new WaitForSeconds(.3f);Check(p.Grounded,"Ground detection");float x=p.transform.position.x;p.TestMove=1;yield return new WaitForSeconds(.3f);Check(p.transform.position.x>x+.4f,"Right movement");p.TestMove=-1;yield return new WaitForSeconds(.4f);Check(p.Body.linearVelocity.x<0,"Left movement");p.TestMove=0;p.TestJump=true;yield return new WaitForSeconds(.15f);Check(p.Body.linearVelocity.y>0,"Jump impulse");p.TestJump=true;yield return new WaitForSeconds(.15f);Check(p.Body.linearVelocity.y<10,"No infinite air jump");
    p.Teleport(new Vector2(29.55f,4));p.TestMove=1;yield return new WaitForSeconds(.1f);Check(!p.IsClimbing,"No climb without roots");traits.AddTrait(defs[0]);yield return new WaitForSeconds(.1f);Check(p.IsClimbing&&p.Body.linearVelocity.y>0,"Clinger climbs");traits.RemoveTrait(defs[0]);yield return new WaitForSeconds(.1f);Check(!p.IsClimbing,"Removed Clinger stops");p.TestMove=0;
    p.Teleport(new Vector2(54,14.7f));gm.SetCheckpoint(p.transform.position);int deaths=gm.Deaths;p.Teleport(new Vector2(75,12));yield return new WaitForSeconds(.8f);Check(gm.Deaths>deaths&&p.transform.position.x<60,"Water respawns without Gills");traits.AddTrait(defs[1]);p.Teleport(new Vector2(75,12));deaths=gm.Deaths;yield return new WaitForSeconds(.5f);Check(gm.Deaths==deaths&&p.InWater,"Gills survives water");traits.RemoveTrait(defs[1]);yield return new WaitForSeconds(.8f);Check(gm.Deaths>deaths,"Removing Gills restores danger");
+   yield return CheckWillowWeir(defs);
    p.Teleport(new Vector2(274,14.7f));gm.SetCheckpoint(p.transform.position);deaths=gm.Deaths;p.Teleport(new Vector2(296,14.7f));yield return new WaitForSeconds(.6f);Check(gm.Deaths>deaths,"Thorns reset without Shell");traits.AddTrait(defs[2]);p.Teleport(new Vector2(296,14.7f));deaths=gm.Deaths;yield return new WaitForSeconds(.3f);Check(gm.Deaths==deaths,"Shell protects");traits.RemoveTrait(defs[2]);yield return new WaitForSeconds(.6f);Check(gm.Deaths>deaths,"Removing Shell restores danger");
    CheckVisualState("Respawn restored body");yield return CheckCanopy(defs);
    p.Teleport(new Vector2(503,14));p.TestHold=true;yield return new WaitForSeconds(.3f);Check(p.Body.linearVelocity.y < -3,"Ordinary falling");traits.AddTrait(defs[3]);yield return new WaitForSeconds(.15f);Check(p.Body.linearVelocity.y>=-1.71f&&p.Body.linearVelocity.y<=0,"Glide slows descent without ascent");p.TestHold=false;
